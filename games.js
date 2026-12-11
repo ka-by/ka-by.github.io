@@ -12,6 +12,7 @@ window.STUDIO_GAMES = [
     playUrl: "./yebankailuo/",
     themeColor: "#f5c451",
     coverTheme: "lantern",
+    coverImg: "./assets/covers/yebankailuo.jpg",
     title: {
       zh: "夜班开锣 3D",
       en: "Night Shift Gong 3D"
@@ -64,6 +65,7 @@ window.STUDIO_GAMES = [
     playUrl: "https://ka-by.github.io/dabanshu/",
     themeColor: "#38bdf8",
     coverTheme: "book",
+    coverImg: "./assets/covers/dabanshu.jpg",
     title: {
       zh: "大搬书 · Dabanshu",
       en: "Dabanshu"
@@ -110,6 +112,7 @@ window.STUDIO_GAMES = [
     playUrl: "",
     themeColor: "#34d399",
     coverTheme: "bamboo",
+    coverImg: "./assets/covers/bamboo.jpg",
     title: {
       zh: "暴雨竹林古刹（企划中）",
       en: "Rainy Bamboo Temple (In Dev)"
