@@ -17,9 +17,10 @@ window.STUDIO_CONFIG = {
   BETA_LABEL_ZH: "内测开放中",
   BETA_LABEL_EN: "Private Beta",
 
-  /* 5. 预留官方频道链接（SHOW_SOCIAL 设为 true 后自动启用） */
+  /* 5. 官方视频频道链接（填入你的真实主页链接后，点卡片即可直达！） */
   SOCIAL_LINKS: {
     youtube: "",
-    douyin: ""
+    douyin: "",
+    bilibili: ""
   }
 };
