@@ -46,7 +46,7 @@
       linear-gradient(180deg, #0e1320 0%, #0b0f19 55%, #090d16 100%);
   }
   #goldDust {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.7;
+    position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.92;
   }
 
   .wrap {
@@ -1007,35 +1007,130 @@
     if (e.target === this) this.classList.remove('show');
   });
 
-  /* 6. 轻量级黄金闪烁星尘动画（60fps 纯 Canvas，极低功耗） */
+  /* 6. 轻量级黄金星尘 + 鼠标跟随流星微光尾迹与闪烁星屑（60fps 纯 Canvas，仅桌面端触发流星） */
   var dust = document.getElementById('goldDust');
   var dctx = dust.getContext && dust.getContext('2d');
   if (dctx) {
     var pts = [];
+    var trail = [];
+    var sparks = [];
+    var lastMx = -999, lastMy = -999;
+
     function resizeDust() {
       dust.width = window.innerWidth; dust.height = window.innerHeight;
     }
     resizeDust();
     window.addEventListener('resize', resizeDust);
-    for (var i = 0; i < 36; i++) {
+
+    for (var i = 0; i < 32; i++) {
       pts.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        r: 0.9 + Math.random() * 1.8,
-        vy: -0.15 - Math.random() * 0.35,
+        r: 0.9 + Math.random() * 1.6,
+        vy: -0.14 - Math.random() * 0.3,
         phase: Math.random() * Math.PI * 2
       });
     }
+
+    window.addEventListener('mousemove', function (e) {
+      var mx = e.clientX, my = e.clientY;
+      var dist = Math.hypot(mx - lastMx, my - lastMy);
+      if (dist < 2.5) return;
+      lastMx = mx; lastMy = my;
+      trail.push({ x: mx, y: my, life: 1.0 });
+      if (trail.length > 18) trail.shift();
+
+      /* 拖出一点点轻盈闪烁星屑 */
+      if (dist > 6 && sparks.length < 36) {
+        var cnt = dist > 26 ? 2 : 1;
+        for (var s = 0; s < cnt; s++) {
+          sparks.push({
+            x: mx + (Math.random() - 0.5) * 6,
+            y: my + (Math.random() - 0.5) * 6,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: 0.15 + Math.random() * 0.55,
+            r: 1.0 + Math.random() * 1.6,
+            life: 1.0,
+            decay: 0.026 + Math.random() * 0.022,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+    }, { passive: true });
+
+    function drawStar4(ctx, x, y, r, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = 'rgba(255, 240, 182, ' + alpha.toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.9);
+      ctx.quadraticCurveTo(0, 0, r * 1.9, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r * 1.9);
+      ctx.quadraticCurveTo(0, 0, -r * 1.9, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r * 1.9);
+      ctx.fill();
+      ctx.restore();
+    }
+
     function tickDust(t) {
       dctx.clearRect(0, 0, dust.width, dust.height);
+
+      /* 背景漂浮金星 */
       for (var k = 0; k < pts.length; k++) {
         var p = pts[k];
         p.y += p.vy;
         if (p.y < -6) { p.y = dust.height + 6; p.x = Math.random() * dust.width; }
-        var op = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.phase));
+        var op = 0.18 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.phase));
         dctx.fillStyle = 'rgba(255, 224, 130, ' + op.toFixed(2) + ')';
         dctx.beginPath(); dctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); dctx.fill();
       }
+
+      /* 鼠标流星尾迹（由细到亮金白渐变） */
+      for (var ti = trail.length - 1; ti >= 0; ti--) {
+        trail[ti].life -= 0.065;
+        if (trail[ti].life <= 0) trail.splice(ti, 1);
+      }
+      if (trail.length >= 2) {
+        dctx.save();
+        dctx.lineCap = 'round';
+        for (var j = 1; j < trail.length; j++) {
+          var p0 = trail[j - 1], p1 = trail[j];
+          var ratio = j / trail.length;
+          var a = Math.min(1, p1.life) * ratio * 0.65;
+          dctx.strokeStyle = ratio > 0.72
+            ? 'rgba(255, 248, 214, ' + a.toFixed(2) + ')'
+            : 'rgba(247, 207, 104, ' + (a * 0.85).toFixed(2) + ')';
+          dctx.lineWidth = Math.max(0.5, ratio * 2.8);
+          dctx.beginPath();
+          dctx.moveTo(p0.x, p0.y);
+          dctx.lineTo(p1.x, p1.y);
+          dctx.stroke();
+        }
+        /* 流星头部柔和星芒 */
+        var head = trail[trail.length - 1];
+        if (head && head.life > 0.25) {
+          drawStar4(dctx, head.x, head.y, 2.6, head.life * 0.85);
+        }
+        dctx.restore();
+      }
+
+      /* 尾后一点点闪烁微星 */
+      for (var si = sparks.length - 1; si >= 0; si--) {
+        var sp = sparks[si];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= sp.decay;
+        if (sp.life <= 0) { sparks.splice(si, 1); continue; }
+        var twinkle = 0.5 + 0.5 * Math.sin(t * 0.022 + sp.phase);
+        var sa = sp.life * (0.45 + 0.55 * twinkle);
+        if (sp.r > 1.7) {
+          drawStar4(dctx, sp.x, sp.y, sp.r * 0.9, sa);
+        } else {
+          dctx.fillStyle = 'rgba(255, 232, 158, ' + sa.toFixed(2) + ')';
+          dctx.beginPath(); dctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2); dctx.fill();
+        }
+      }
+
       requestAnimationFrame(tickDust);
     }
     requestAnimationFrame(tickDust);
