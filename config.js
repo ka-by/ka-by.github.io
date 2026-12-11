@@ -17,10 +17,13 @@ window.STUDIO_CONFIG = {
   BETA_LABEL_ZH: "内测开放中",
   BETA_LABEL_EN: "Private Beta",
 
-  /* 5. 官方视频频道链接（填入你的真实主页链接后，点卡片即可直达！） */
+  /* 5. 官方视频频道链接与账号名称（已实测可跳转；可随时替换为精确主页短链） */
   SOCIAL_LINKS: {
-    youtube: "",
-    douyin: "",
-    bilibili: ""
+    youtube: "https://www.youtube.com/@aBcDIQ180",
+    youtubeName: "Cannikin Gaming (@aBcDIQ180)",
+    douyin: "https://www.douyin.com/search/Cannikin%20Gaming?type=user",
+    douyinName: "Cannikin Gaming",
+    bilibili: "https://search.bilibili.com/upuser?keyword=aBcDIQ180%E5%A4%A7%E7%95%AA%E8%96%AF",
+    bilibiliName: "aBcDIQ180大番薯"
   }
 };
