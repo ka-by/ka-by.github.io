@@ -496,7 +496,7 @@
         <button type="button" class="f-chip active" data-cat="all" id="fAll">全部游戏</button>
         <button type="button" class="f-chip" data-cat="action" id="fAction">3D 动作</button>
         <button type="button" class="f-chip" data-cat="puzzle" id="fPuzzle">益智休闲</button>
-        <button type="button" class="f-chip" data-cat="indev" id="fIndev">开发中</button>
+        <button type="button" class="f-chip" data-cat="media" id="fMedia">🎬 视频频道</button>
       </div>
       <div class="chip-group">
         <button type="button" class="f-chip active" data-dev="all" id="dAll">全部设备</button>
@@ -687,9 +687,9 @@
       navGames: '游戏大厅', navDevlog: '开发日志', navStudio: '关于工作室', navVideos: '视频频道',
       searchPh: '搜索游戏、玩法...', langBtn: 'EN / 中文',
       heroBadge: '🔥 旗舰主打', playNow: '▶ 立即开玩', guideLog: '📖 玩法与版本史',
-      fAll: '全部游戏', fAction: '3D 动作', fPuzzle: '益智休闲', fIndev: '开发中',
+      fAll: '全部游戏', fAction: '3D 动作', fPuzzle: '益智休闲', fMedia: '🎬 视频频道',
       dAll: '全部设备', dPc: '💻 电脑', dMob: '📱 手机',
-      cardPlay: '▶ 开玩', cardInfo: 'ⓘ 详情', cardSoon: '筹备中',
+      cardPlay: '▶ 开玩', cardWatch: '🎬 进频道', cardInfo: 'ⓘ 详情', cardSoon: '筹备中',
       devlogHeading: '📜 工作室版本演进全史',
       studioHeading: '🏮 关于 CANNIKIN 游戏工坊',
       studioIntro: '独立原创网页 3D / 轻动作游戏工作室。专注打造免安装、电脑与手机双端丝滑直玩、兼具东方美学与爽快手感的精品原创游戏。',
@@ -710,9 +710,9 @@
       navGames: 'Games', navDevlog: 'Devlog', navStudio: 'Studio', navVideos: 'Videos',
       searchPh: 'Search games, genres...', langBtn: '中文 / EN',
       heroBadge: '🔥 FEATURED', playNow: '▶ Play Now', guideLog: '📖 Guide & Changelog',
-      fAll: 'All Games', fAction: '3D Action', fPuzzle: 'Casual', fIndev: 'In Dev',
+      fAll: 'All Games', fAction: '3D Action', fPuzzle: 'Casual', fMedia: '🎬 Videos',
       dAll: 'All Devices', dPc: '💻 PC', dMob: '📱 Mobile',
-      cardPlay: '▶ Play', cardInfo: 'ⓘ Info', cardSoon: 'Coming Soon',
+      cardPlay: '▶ Play', cardWatch: '🎬 Channels', cardInfo: 'ⓘ Info', cardSoon: 'Coming Soon',
       devlogHeading: '📜 Studio Release Chronicle',
       studioHeading: '🏮 About CANNIKIN STUDIOS',
       studioIntro: 'Independent studio crafting zero-install 3D WebGL action and web games with crisp dual-platform PC & mobile controls.',
@@ -797,7 +797,9 @@
       var isExternal = g.playUrl && g.playUrl.indexOf('http') === 0;
       var playHtml = g.status === 'live'
         ? '<a class="btn-gold" href="' + g.playUrl + '"' + (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + T('cardPlay') + '</a>'
-        : '<span class="btn-disabled">' + T('cardSoon') + '</span>';
+        : (g.status === 'media'
+          ? '<button type="button" class="btn-gold" data-open-media="' + g.id + '">' + T('cardWatch') + '</button>'
+          : '<span class="btn-disabled">' + T('cardSoon') + '</span>');
 
       card.innerHTML =
         '<div class="g-cover">' +
@@ -821,6 +823,8 @@
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
       card.querySelector('[data-info]').onclick = function () { openModal(g); };
+      var mediaBtn = card.querySelector('[data-open-media]');
+      if (mediaBtn) mediaBtn.onclick = function () { openModal(g); };
       grid.appendChild(card);
     });
   }
@@ -859,7 +863,24 @@
     (g.highlights[lang] || g.highlights.zh || []).forEach(function (h) {
       var li = document.createElement('li'); li.textContent = h; hl.appendChild(li);
     });
-    document.getElementById('mControls').textContent = L(g.controls);
+    var ctrlBox = document.getElementById('mControls');
+    if (g.status === 'media') {
+      var links = (CFG && CFG.SOCIAL_LINKS) || {};
+      var plats = [
+        { name: '▶ YouTube', url: links.youtube },
+        { name: lang === 'zh' ? '🎵 抖音官方号' : '🎵 Douyin', url: links.douyin },
+        { name: lang === 'zh' ? '📺 哔哩哔哩（B站）' : '📺 Bilibili', url: links.bilibili }
+      ];
+      ctrlBox.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+        plats.map(function (p) {
+          if (p.url) {
+            return '<a class="btn-gold" style="height:38px;font-size:13px;padding:0 16px" href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + p.name + '</a>';
+          }
+          return '<span class="btn-disabled" style="padding:0 14px">' + p.name + (lang === 'zh' ? '（链接待填）' : ' (Link Soon)') + '</span>';
+        }).join('') + '</div>';
+    } else {
+      ctrlBox.textContent = L(g.controls);
+    }
     document.getElementById('mLogTitle').textContent = T('mLogTitle');
     var cl = document.getElementById('mChangelog');
     cl.innerHTML = '';
@@ -895,7 +916,7 @@
     document.getElementById('fAll').textContent = T('fAll');
     document.getElementById('fAction').textContent = T('fAction');
     document.getElementById('fPuzzle').textContent = T('fPuzzle');
-    document.getElementById('fIndev').textContent = T('fIndev');
+    document.getElementById('fMedia').textContent = T('fMedia');
     document.getElementById('dAll').textContent = T('dAll');
     document.getElementById('dPc').textContent = T('dPc');
     document.getElementById('dMob').textContent = T('dMob');
