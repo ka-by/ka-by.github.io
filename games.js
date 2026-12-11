@@ -12,7 +12,7 @@ window.STUDIO_GAMES = [
     playUrl: "./yebankailuo/",
     themeColor: "#f5c451",
     coverTheme: "lantern",
-    coverImg: "./assets/covers/yebankailuo.jpg",
+    coverImg: "./assets/covers/yebankailuo.jpg?v=20261211b",
     title: {
       zh: "夜班开锣 3D",
       en: "Night Shift Gong 3D"
@@ -65,7 +65,7 @@ window.STUDIO_GAMES = [
     playUrl: "https://ka-by.github.io/dabanshu/",
     themeColor: "#38bdf8",
     coverTheme: "book",
-    coverImg: "./assets/covers/dabanshu.jpg",
+    coverImg: "./assets/covers/dabanshu.jpg?v=20261211b",
     title: {
       zh: "大番薯 · Dabanshu",
       en: "Dabanshu"
@@ -112,7 +112,7 @@ window.STUDIO_GAMES = [
     playUrl: "#channels",
     themeColor: "#f7cf68",
     coverTheme: "lantern",
-    coverImg: "./assets/covers/video_hub.jpg",
+    coverImg: "./assets/covers/video_hub.jpg?v=20261211b",
     title: {
       zh: "官方视频频道 · 实机与预告",
       en: "Official Video Hub · Trailers"
