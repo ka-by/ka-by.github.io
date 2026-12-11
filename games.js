@@ -67,7 +67,7 @@ window.STUDIO_GAMES = [
     coverTheme: "book",
     coverImg: "./assets/covers/dabanshu.jpg",
     title: {
-      zh: "大搬书 · Dabanshu",
+      zh: "大番薯 · Dabanshu",
       en: "Dabanshu"
     },
     subtitle: {
