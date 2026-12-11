@@ -103,50 +103,50 @@ window.STUDIO_GAMES = [
     ]
   },
   {
-    id: "bamboo-rain",
+    id: "video-channels",
     featured: false,
-    category: "indev",
-    status: "indev",
-    version: "筹备中",
+    category: "media",
+    status: "media",
+    version: "官方频道",
     devices: ["pc", "mobile"],
-    playUrl: "",
-    themeColor: "#34d399",
-    coverTheme: "bamboo",
-    coverImg: "./assets/covers/bamboo.jpg",
+    playUrl: "#channels",
+    themeColor: "#f7cf68",
+    coverTheme: "lantern",
+    coverImg: "./assets/covers/video_hub.jpg",
     title: {
-      zh: "暴雨竹林古刹（企划中）",
-      en: "Rainy Bamboo Temple (In Dev)"
+      zh: "官方视频频道 · 实机与预告",
+      en: "Official Video Hub · Trailers"
     },
     subtitle: {
-      zh: "暗黑国风动作新篇章 · 敬请期待",
-      en: "Dark Atmospheric Action Chapter · Coming Soon"
+      zh: "YouTube · 抖音 · 哔哩哔哩（B站）",
+      en: "YouTube · Douyin · Bilibili"
     },
     genreLabel: {
-      zh: "3D 动作 · 开发中",
-      en: "3D Action · In Development"
+      zh: "🎬 官方视频 · 三大平台",
+      en: "🎬 Official Media · 3 Platforms"
     },
     hook: {
-      zh: "冷月细雨、摇曳翠竹、古刹山门与积水倒影——全新暗夜武侠动作篇章，正在规划真 3D 精细建模与全新专属 BOSS。",
-      en: "Pale moonlight, falling rain, swaying bamboo & temple courtyard reflections — an atmospheric new chapter featuring next-gen 3D models and a dedicated boss."
+      zh: "📺 观看《夜班开锣》3D 实机大片、开发幕后更新日志、新游戏抢先预告与高燃连击集锦——欢迎关注 YouTube、抖音与哔哩哔哩官方频道！",
+      en: "📺 Watch 3D gameplay trailers, devlogs, upcoming game sneak peeks & SSS combo highlights across YouTube, Douyin & Bilibili!"
     },
     highlights: {
       zh: [
-        "100% 原创传统文化雨夜竹林古刹场景",
-        "计划搭载真 3D .glb 角色/怪物模型与全新 BOSS 战机制",
-        "原生同步支持电脑键鼠与手机横屏触屏"
+        "YouTube：海外高清 4K 实机演示与英文版预告大片",
+        "抖音：15 秒高燃连击短片、开发日常与版本上新速报",
+        "哔哩哔哩（B站）：完整版开发日志、关卡评测与玩家互动问答"
       ],
       en: [
-        "100% original rainy moonlit bamboo temple atmosphere",
-        "Planned real 3D .glb characters/enemies & unique boss encounter",
-        "Native PC keyboard+mouse and mobile landscape touch support"
+        "YouTube: 4K gameplay trailers & international showcases",
+        "Douyin: High-energy combo shorts & quick update drops",
+        "Bilibili: Full devlog episodes, deep dives & community Q&A"
       ]
     },
     controls: {
-      zh: "开发中，敬请期待内测开放。",
-      en: "In development — stay tuned for beta access."
+      zh: "点击下方对应平台按钮即可直达官方频道（管理员在 config.js 填入真实主页链接后即时生效）。",
+      en: "Tap any platform button below to visit our official channel (configured cleanly via config.js)."
     },
     changelog: [
-      { ver: "Concept", zh: "已完成美术概念定调与 100% 原创合规评审", en: "Completed art direction concept and 100% originality review" }
+      { ver: "Live", zh: "已集成 YouTube / 抖音 / 哔哩哔哩三平台统一入口卡片", en: "Integrated unified YouTube / Douyin / Bilibili channel hub card" }
     ]
   }
 ];
