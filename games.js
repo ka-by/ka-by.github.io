@@ -12,7 +12,7 @@ window.STUDIO_GAMES = [
     playUrl: "./yebankailuo/",
     themeColor: "#f5c451",
     coverTheme: "lantern",
-    coverImg: "./assets/covers/yebankailuo.jpg?v=20261211b",
+    coverImg: "./assets/covers/yebankailuo.jpg?v=20261211d",
     title: {
       zh: "夜班开锣 3D",
       en: "Night Shift Gong 3D"
@@ -112,41 +112,41 @@ window.STUDIO_GAMES = [
     playUrl: "#channels",
     themeColor: "#f7cf68",
     coverTheme: "lantern",
-    coverImg: "./assets/covers/video_hub.jpg?v=20261211b",
+    coverImg: "./assets/covers/video_hub.jpg?v=20261211d",
     title: {
-      zh: "官方视频频道 · 实机与预告",
-      en: "Official Video Hub · Trailers"
+      zh: "Cannikin Gaming · 官方自媒体频道",
+      en: "Cannikin Gaming · Official Channels"
     },
     subtitle: {
-      zh: "YouTube · 抖音 · 哔哩哔哩（B站）",
-      en: "YouTube · Douyin · Bilibili"
+      zh: "纯属个人热爱 · 希望大家喜欢",
+      en: "Made purely out of passion — hope you enjoy!"
     },
     genreLabel: {
-      zh: "🎬 官方视频 · 三大平台",
+      zh: "🎬 官方自媒体 · 三平台同步",
       en: "🎬 Official Media · 3 Platforms"
     },
     hook: {
-      zh: "📺 观看《夜班开锣》3D 实机大片、开发幕后更新日志、新游戏抢先预告与高燃连击集锦——欢迎关注 YouTube、抖音与哔哩哔哩官方频道！",
-      en: "📺 Watch 3D gameplay trailers, devlogs, upcoming game sneak peeks & SSS combo highlights across YouTube, Douyin & Bilibili!"
+      zh: "💛 这里做的每一款游戏和视频，都纯属个人喜欢、业余热爱打磨，衷心希望大家玩得开心、看得过瘾！我们还有其他频道同步更新，欢迎一起点个关注支持一下～",
+      en: "💛 Every game and video here is crafted purely out of personal passion. Hope you have a great time! We also share updates across YouTube, Douyin & Bilibili — feel free to follow along!"
     },
     highlights: {
       zh: [
-        "YouTube：海外高清 4K 实机演示与英文版预告大片",
-        "抖音：15 秒高燃连击短片、开发日常与版本上新速报",
-        "哔哩哔哩（B站）：完整版开发日志、关卡评测与玩家互动问答"
+        "YouTube（Cannikin Gaming / @aBcDIQ180）：高清实机演示、更新纪录与海外版预告",
+        "抖音（Cannikin Gaming）：高燃连击短片、自制开发日常与新游抢先看",
+        "哔哩哔哩（aBcDIQ180大番薯）：完整版实机评测、幕后分享与玩家交流互动"
       ],
       en: [
-        "YouTube: 4K gameplay trailers & international showcases",
-        "Douyin: High-energy combo shorts & quick update drops",
-        "Bilibili: Full devlog episodes, deep dives & community Q&A"
+        "YouTube (Cannikin Gaming / @aBcDIQ180): HD gameplay trailers & dev showcases",
+        "Douyin (Cannikin Gaming): High-energy combo shorts & daily indie dev clips",
+        "Bilibili (aBcDIQ180大番薯): Full gameplay episodes, devlogs & community chat"
       ]
     },
     controls: {
-      zh: "点击下方对应平台按钮即可直达官方频道（管理员在 config.js 填入真实主页链接后即时生效）。",
-      en: "Tap any platform button below to visit our official channel (configured cleanly via config.js)."
+      zh: "点击下方任意平台按钮即可直达对应主页，欢迎顺手关注、留言聊聊想玩的新点子！",
+      en: "Tap any platform button below to jump straight to our official channels — thanks for the support!"
     },
     changelog: [
-      { ver: "Live", zh: "已集成 YouTube / 抖音 / 哔哩哔哩三平台统一入口卡片", en: "Integrated unified YouTube / Douyin / Bilibili channel hub card" }
+      { ver: "Live", zh: "已上线 YouTube / 抖音 / 哔哩哔哩三大官方频道直达入口", en: "Live direct links to YouTube, Douyin & Bilibili official channels" }
     ]
   }
 ];
