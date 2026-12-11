@@ -46,7 +46,7 @@
       linear-gradient(180deg, #0e1320 0%, #0b0f19 55%, #090d16 100%);
   }
   #goldDust {
-    position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.92;
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 1;
   }
 
   .wrap {
@@ -1032,42 +1032,59 @@
       });
     }
 
+    var SPARK_COLORS = [
+      [255, 232, 148], /* 香槟金 */
+      [94,  234, 212], /* 冰青 */
+      [244, 114, 182], /* 霓虹粉 */
+      [96,  165, 250], /* 星河蓝 */
+      [251, 146, 60]   /* 暖琥珀 */
+    ];
+
     window.addEventListener('mousemove', function (e) {
       var mx = e.clientX, my = e.clientY;
       var dist = Math.hypot(mx - lastMx, my - lastMy);
-      if (dist < 2.5) return;
+      if (dist < 2) return;
+      var dx = lastMx > -900 ? (mx - lastMx) : 0;
+      var dy = lastMy > -900 ? (my - lastMy) : 0;
       lastMx = mx; lastMy = my;
       trail.push({ x: mx, y: my, life: 1.0 });
-      if (trail.length > 18) trail.shift();
+      if (trail.length > 24) trail.shift();
 
-      /* 拖出一点点轻盈闪烁星屑 */
-      if (dist > 6 && sparks.length < 36) {
-        var cnt = dist > 26 ? 2 : 1;
+      /* 仅在尾部后方拖出强烈闪烁的彩色星屑 */
+      if (dist > 4 && trail.length >= 3 && sparks.length < 72) {
+        var tailAnchor = trail[Math.max(0, trail.length - 3)];
+        var cnt = dist > 22 ? 3 : 2;
         for (var s = 0; s < cnt; s++) {
+          var col = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
           sparks.push({
-            x: mx + (Math.random() - 0.5) * 6,
-            y: my + (Math.random() - 0.5) * 6,
-            vx: (Math.random() - 0.5) * 0.65,
-            vy: 0.15 + Math.random() * 0.55,
-            r: 1.0 + Math.random() * 1.6,
+            x: tailAnchor.x - dx * 0.25 + (Math.random() - 0.5) * 14,
+            y: tailAnchor.y - dy * 0.25 + (Math.random() - 0.5) * 14,
+            vx: -dx * 0.04 + (Math.random() - 0.5) * 1.1,
+            vy: -dy * 0.04 + (Math.random() - 0.5) * 1.1 + 0.18,
+            r: 1.6 + Math.random() * 2.4,
+            rgb: col,
             life: 1.0,
-            decay: 0.026 + Math.random() * 0.022,
+            decay: 0.022 + Math.random() * 0.02,
             phase: Math.random() * Math.PI * 2
           });
         }
       }
     }, { passive: true });
 
-    function drawStar4(ctx, x, y, r, alpha) {
+    function drawStar4(ctx, x, y, r, rgb, alpha) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.fillStyle = 'rgba(255, 240, 182, ' + alpha.toFixed(2) + ')';
+      ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + alpha.toFixed(2) + ')';
       ctx.beginPath();
-      ctx.moveTo(0, -r * 1.9);
-      ctx.quadraticCurveTo(0, 0, r * 1.9, 0);
-      ctx.quadraticCurveTo(0, 0, 0, r * 1.9);
-      ctx.quadraticCurveTo(0, 0, -r * 1.9, 0);
-      ctx.quadraticCurveTo(0, 0, 0, -r * 1.9);
+      ctx.moveTo(0, -r * 2.4);
+      ctx.quadraticCurveTo(0, 0, r * 2.4, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r * 2.4);
+      ctx.quadraticCurveTo(0, 0, -r * 2.4, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r * 2.4);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 255, 255, ' + (alpha * 0.85).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(0.7, r * 0.52), 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -1080,54 +1097,70 @@
         var p = pts[k];
         p.y += p.vy;
         if (p.y < -6) { p.y = dust.height + 6; p.x = Math.random() * dust.width; }
-        var op = 0.18 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.phase));
+        var op = 0.2 + 0.48 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.phase));
         dctx.fillStyle = 'rgba(255, 224, 130, ' + op.toFixed(2) + ')';
         dctx.beginPath(); dctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); dctx.fill();
       }
 
-      /* 鼠标流星尾迹（由细到亮金白渐变） */
+      /* 鼠标后方加粗炫彩黄金流星尾迹（不顶在鼠标最前面，自然拖在后方） */
       for (var ti = trail.length - 1; ti >= 0; ti--) {
-        trail[ti].life -= 0.065;
+        trail[ti].life -= 0.048;
         if (trail[ti].life <= 0) trail.splice(ti, 1);
       }
-      if (trail.length >= 2) {
+      if (trail.length >= 4) {
+        var endIdx = trail.length - 2; /* 留出最前端 1 段空白，让流星拖在鼠标后方 */
         dctx.save();
         dctx.lineCap = 'round';
-        for (var j = 1; j < trail.length; j++) {
+        for (var j = 1; j <= endIdx; j++) {
           var p0 = trail[j - 1], p1 = trail[j];
-          var ratio = j / trail.length;
-          var a = Math.min(1, p1.life) * ratio * 0.65;
-          dctx.strokeStyle = ratio > 0.72
-            ? 'rgba(255, 248, 214, ' + a.toFixed(2) + ')'
-            : 'rgba(247, 207, 104, ' + (a * 0.85).toFixed(2) + ')';
-          dctx.lineWidth = Math.max(0.5, ratio * 2.8);
+          var ratio = j / endIdx;
+          var baseA = Math.min(1, p1.life) * ratio;
+          var hue = (44 + (1 - ratio) * 145) % 360; /* 头部暖金 → 尾部渐变冰青/粉紫彩光 */
+
+          /* 外层宽晕光带 */
+          dctx.strokeStyle = 'hsla(' + hue.toFixed(0) + ', 95%, 68%, ' + (baseA * 0.34).toFixed(2) + ')';
+          dctx.lineWidth = Math.max(2.0, ratio * 14.0);
           dctx.beginPath();
           dctx.moveTo(p0.x, p0.y);
           dctx.lineTo(p1.x, p1.y);
           dctx.stroke();
-        }
-        /* 流星头部柔和星芒 */
-        var head = trail[trail.length - 1];
-        if (head && head.life > 0.25) {
-          drawStar4(dctx, head.x, head.y, 2.6, head.life * 0.85);
+
+          /* 中层加粗流光主干 */
+          dctx.strokeStyle = 'hsla(' + hue.toFixed(0) + ', 95%, 78%, ' + (baseA * 0.78).toFixed(2) + ')';
+          dctx.lineWidth = Math.max(1.2, ratio * 6.2);
+          dctx.beginPath();
+          dctx.moveTo(p0.x, p0.y);
+          dctx.lineTo(p1.x, p1.y);
+          dctx.stroke();
+
+          /* 亮白金内核 */
+          if (ratio > 0.45) {
+            dctx.strokeStyle = 'rgba(255, 252, 236, ' + (baseA * 0.82).toFixed(2) + ')';
+            dctx.lineWidth = Math.max(0.8, ratio * 2.4);
+            dctx.beginPath();
+            dctx.moveTo(p0.x, p0.y);
+            dctx.lineTo(p1.x, p1.y);
+            dctx.stroke();
+          }
         }
         dctx.restore();
       }
 
-      /* 尾后一点点闪烁微星 */
+      /* 尾部强烈闪烁的彩色四芒星与星屑 */
       for (var si = sparks.length - 1; si >= 0; si--) {
         var sp = sparks[si];
         sp.x += sp.vx;
         sp.y += sp.vy;
         sp.life -= sp.decay;
         if (sp.life <= 0) { sparks.splice(si, 1); continue; }
-        var twinkle = 0.5 + 0.5 * Math.sin(t * 0.022 + sp.phase);
-        var sa = sp.life * (0.45 + 0.55 * twinkle);
-        if (sp.r > 1.7) {
-          drawStar4(dctx, sp.x, sp.y, sp.r * 0.9, sa);
+        var flash = Math.pow(0.5 + 0.5 * Math.sin(t * 0.038 + sp.phase), 2);
+        var sa = Math.min(1, sp.life * (0.45 + 0.95 * flash));
+        var curR = sp.r * (0.7 + 0.65 * flash) * Math.max(0.35, sp.life);
+        if (sp.r > 2.1) {
+          drawStar4(dctx, sp.x, sp.y, curR, sp.rgb, sa);
         } else {
-          dctx.fillStyle = 'rgba(255, 232, 158, ' + sa.toFixed(2) + ')';
-          dctx.beginPath(); dctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2); dctx.fill();
+          dctx.fillStyle = 'rgba(' + sp.rgb[0] + ',' + sp.rgb[1] + ',' + sp.rgb[2] + ',' + sa.toFixed(2) + ')';
+          dctx.beginPath(); dctx.arc(sp.x, sp.y, curR, 0, Math.PI * 2); dctx.fill();
         }
       }
 
