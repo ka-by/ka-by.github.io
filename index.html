@@ -530,6 +530,15 @@
     </div>
 
     <div class="game-grid" id="gameGrid"></div>
+
+    <!-- 独立官方全平台频道横条（直接显示账号名 + 一键直达） -->
+    <div class="panel-card" id="socialBar" style="margin-top:22px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+      <div>
+        <div style="font-size:15px;font-weight:900;color:var(--gold-bright)" id="socialBarTitle">🎬 官方全平台视频频道</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:3px" id="socialBarSub">实机大片 · 开发日志 · 抢先预告 — 欢迎关注</div>
+      </div>
+      <div id="socialBarLinks" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"></div>
+    </div>
   </section>
 
   <!-- 频道 2：开发日志 -->
@@ -581,8 +590,8 @@
   </div>
 </div>
 
-<script src="./config.js?v=20261211b"></script>
-<script src="./games.js?v=20261211b"></script>
+<script src="./config.js?v=20261211c"></script>
+<script src="./games.js?v=20261211c"></script>
 <script>
 (function () {
   'use strict';
@@ -942,6 +951,28 @@
     document.getElementById('dMob').textContent = T('dMob');
     document.getElementById('footerCopy').textContent = T('footerCopy');
     document.getElementById('footerSafe').textContent = T('footerSafe');
+
+    /* 渲染独立官方频道横条（直接展示三大平台账号名 + 一键跳转） */
+    var sLinks = (CFG && CFG.SOCIAL_LINKS) || {};
+    var sbTitle = document.getElementById('socialBarTitle');
+    var sbSub = document.getElementById('socialBarSub');
+    var sbBox = document.getElementById('socialBarLinks');
+    if (sbTitle) sbTitle.textContent = lang === 'zh' ? '🎬 官方全平台视频频道' : '🎬 Official Video Channels';
+    if (sbSub) sbSub.textContent = lang === 'zh' ? '实机大片 · 开发日志 · 抢先预告 — 点击直接前往关注' : 'Trailers · Devlogs · Sneak Peeks — Click to visit';
+    if (sbBox) {
+      var items = [
+        { icon: '▶', plat: 'YouTube', name: sLinks.youtubeName || '@aBcDIQ180', url: sLinks.youtube },
+        { icon: '🎵', plat: lang === 'zh' ? '抖音' : 'Douyin', name: sLinks.douyinName || 'Cannikin Gaming', url: sLinks.douyin },
+        { icon: '📺', plat: lang === 'zh' ? '哔哩哔哩' : 'Bilibili', name: sLinks.bilibiliName || 'aBcDIQ180大番薯', url: sLinks.bilibili }
+      ];
+      sbBox.innerHTML = items.map(function (it) {
+        if (!it.url) return '';
+        return '<a class="btn-ghost" style="height:40px;font-size:13px;padding:0 15px" href="' + it.url + '" target="_blank" rel="noopener noreferrer">' +
+          '<span>' + it.icon + ' ' + it.plat + '</span>' +
+          '<span style="color:var(--gold-bright);font-weight:800">· ' + it.name + '</span></a>';
+      }).join('');
+    }
+
     renderHero();
     renderGrid();
     renderDevlogAndStudio();
