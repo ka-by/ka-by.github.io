@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>CANNIKIN STUDIOS · Indie Game Portal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101522'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='none' stroke='%23f7cf68' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f7cf68'/%3E%3C/svg%3E">
+<style>
+  :root {
+    /* 变体 A · 提亮暗金流光配色 */
+    --bg: #0c101a;
+    --bg-elev: #131928;
+    --bg-card: #161d2e;
+    --bg-card-hover: #1b2438;
+    --border: rgba(247, 207, 104, 0.22);
+    --border-bright: rgba(255, 224, 130, 0.62);
+    --gold: #f7cf68;
+    --gold-bright: #ffe89e;
+    --gold-deep: #d49b2a;
+    --cyan: #5eead4;
+    --text: #f3f6fc;
+    --muted: #9aa7bf;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* 提亮级暗金极光底光 + 细微网格 + 漂浮金星背景 */
+  .bg-aura {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(900px 460px at 18% -6%, rgba(247, 207, 104, 0.14), transparent 62%),
+      radial-gradient(760px 420px at 84% 8%, rgba(94, 234, 212, 0.08), transparent 60%),
+      radial-gradient(640px 380px at 52% 96%, rgba(212, 155, 42, 0.09), transparent 65%),
+      linear-gradient(180deg, #0e1320 0%, #0b0f19 55%, #090d16 100%);
+  }
+  #goldDust {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.7;
+  }
+
+  .wrap {
+    position: relative; z-index: 2;
+    max-width: 1220px; margin: 0 auto;
+    padding: 0 22px 64px;
+  }
+
+  /* 顶部悬浮导航栏（灵活响应：Logo + 频道 + 搜索 + 中/EN + 内测状态灯） */
+  header.topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(12, 16, 26, 0.82);
+    border-bottom: 1px solid rgba(247, 207, 104, 0.18);
+  }
+  .topbar-inner {
+    max-width: 1220px; margin: 0 auto;
+    padding: 12px 22px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: inherit;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 232, 158, 0.25), rgba(212, 155, 42, 0.14));
+    border: 1px solid rgba(255, 224, 130, 0.55);
+    display: grid; place-items: center;
+    box-shadow: 0 0 18px rgba(247, 207, 104, 0.26);
+  }
+  .brand-title {
+    font-size: 15px; font-weight: 900; letter-spacing: 0.06em;
+    background: linear-gradient(90deg, #fff5cf 0%, #f7cf68 50%, #fff0b8 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: goldTextFlow 5s linear infinite;
+  }
+  .beta-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.36);
+  }
+  .beta-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+  nav.nav-links {
+    display: flex; align-items: center; gap: 4px; margin-left: 8px;
+  }
+  .nav-btn {
+    background: transparent; border: none; color: var(--muted);
+    font-size: 13.5px; font-weight: 700; padding: 7px 12px; border-radius: 9px;
+    cursor: pointer; transition: all .18s ease;
+  }
+  .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+  .nav-btn.active {
+    color: var(--gold-bright);
+    background: rgba(247, 207, 104, 0.14);
+    box-shadow: inset 0 -2px 0 var(--gold);
+  }
+  .top-right {
+    margin-left: auto; display: flex; align-items: center; gap: 10px;
+  }
+  .search-wrap {
+    position: relative; width: 220px;
+  }
+  .search-wrap input {
+    width: 100%; height: 36px; padding: 0 12px 0 34px;
+    border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(22, 29, 46, 0.9); color: var(--text);
+    font-size: 13px; outline: none; transition: border-color .18s, box-shadow .18s;
+  }
+  .search-wrap input:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(247, 207, 104, 0.16);
+  }
+  .search-wrap .s-ico {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 13px; pointer-events: none;
+  }
+  .lang-btn {
+    height: 36px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid rgba(247, 207, 104, 0.36);
+    background: rgba(247, 207, 104, 0.1);
+    color: var(--gold-bright); font-size: 12.5px; font-weight: 800;
+    cursor: pointer; transition: all .18s ease; white-space: nowrap;
+  }
+  .lang-btn:hover { background: rgba(247, 207, 104, 0.22); border-color: var(--gold-bright); }
+
+  /* 黄金闪烁流光主推轮播区（Featured Hero Spotlight） */
+  .hero {
+    position: relative; margin-top: 22px; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(135deg, #161f33 0%, #111827 55%, #1a1622 100%);
+    border: 1px solid rgba(255, 224, 130, 0.42);
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.46), 0 0 36px rgba(247, 207, 104, 0.12);
+    display: grid; grid-template-columns: 1.08fr 1fr; min-height: 310px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: linear-gradient(115deg, transparent 22%, rgba(255, 232, 158, 0.14) 48%, rgba(255, 255, 255, 0.08) 50%, transparent 72%);
+    transform: translateX(-120%);
+    animation: heroSheen 6.5s ease-in-out infinite;
+  }
+  .hero-left {
+    position: relative; z-index: 4; padding: 30px 32px;
+    display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+  .hero-tag {
+    padding: 3px 9px; border-radius: 6px;
+    background: rgba(247, 207, 104, 0.18); border: 1px solid rgba(247, 207, 104, 0.48);
+  }
+  .hero-title {
+    font-size: clamp(26px, 3.6vw, 40px); font-weight: 900; line-height: 1.12; letter-spacing: -0.01em;
+    background: linear-gradient(92deg, #ffffff 0%, #ffe89e 58%, #f5b942 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub { font-size: 13.5px; color: #c7d2e6; line-height: 1.62; max-width: 520px; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+
+  /* 黄金闪烁主按钮 */
+  .btn-gold {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 22px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #ffe58f 0%, #f5be41 55%, #e59a1e 100%);
+    color: #161106; font-size: 14.5px; font-weight: 900; cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(245, 190, 65, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .btn-gold::after {
+    content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+    animation: btnShimmer 3.4s ease-in-out infinite;
+  }
+  .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 30px rgba(245, 190, 65, 0.5); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    height: 44px; padding: 0 18px; border-radius: 12px;
+    border: 1px solid rgba(247, 207, 104, 0.42);
+    background: rgba(255, 255, 255, 0.05); color: #f6e7c0;
+    font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    transition: all .16s ease;
+  }
+  .btn-ghost:hover { background: rgba(247, 207, 104, 0.16); border-color: var(--gold-bright); color: #fff; }
+
+  .hero-right {
+    position: relative; min-height: 240px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-right svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .hero-pager {
+    position: absolute; right: 16px; bottom: 14px; z-index: 5;
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 10px; border-radius: 10px;
+    background: rgba(12, 16, 26, 0.78); border: 1px solid rgba(247, 207, 104, 0.34);
+    backdrop-filter: blur(8px); font-size: 12px; font-weight: 800; color: var(--gold-bright);
+  }
+  .pager-btn {
+    width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; font-weight: 800;
+  }
+  .pager-btn:hover { background: rgba(247, 207, 104, 0.25); border-color: var(--gold); }
+
+  /* 变体 A 核心亮点：双维灵活筛选工具条（类型 + 设备 + 网格/列表切换） */
+  .toolbar {
+    margin-top: 24px; margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .chip-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .f-chip {
+    height: 35px; padding: 0 14px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: rgba(22, 29, 46, 0.85); color: var(--muted);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all .16s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .f-chip:hover { color: var(--text); border-color: rgba(247, 207, 104, 0.42); }
+  .f-chip.active {
+    color: #181205;
+    background: linear-gradient(135deg, #ffe58f, #f2b738);
+    border-color: #ffe89e;
+    box-shadow: 0 4px 16px rgba(247, 207, 104, 0.32);
+  }
+  .view-toggle {
+    display: inline-flex; border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(22, 29, 46, 0.9);
+  }
+  .view-btn {
+    width: 36px; height: 34px; border: none; background: transparent; color: var(--muted);
+    cursor: pointer; font-size: 14px; transition: all .15s;
+  }
+  .view-btn.active { background: rgba(247, 207, 104, 0.22); color: var(--gold-bright); }
+
+  /* 游戏卡片网格 + 光标跟随黄金微光 */
+  .game-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  }
+  .game-grid.list-view { grid-template-columns: 1fr; }
+
+  .g-card {
+    --mx: 50%; --my: 50%;
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .g-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0;
+    background: radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 224, 130, 0.18), transparent 62%);
+    transition: opacity .25s ease;
+  }
+  .g-card:hover::before { opacity: 1; }
+  .g-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-bright);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(247, 207, 104, 0.16);
+  }
+  .game-grid.list-view .g-card {
+    flex-direction: row; align-items: stretch;
+  }
+  .g-cover {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0d1322; flex-shrink: 0;
+  }
+  .game-grid.list-view .g-cover { width: 300px; aspect-ratio: auto; min-height: 175px; }
+  .g-cover svg { width: 100%; height: 100%; display: block; transition: transform .35s ease; }
+  .g-card:hover .g-cover svg { transform: scale(1.04); }
+  .g-ver {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    padding: 3px 9px; border-radius: 7px; font-size: 11px; font-weight: 800;
+    background: rgba(12, 16, 26, 0.82); border: 1px solid rgba(255, 224, 130, 0.45);
+    color: var(--gold-bright); backdrop-filter: blur(6px);
+  }
+  .g-ver.indev { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.45); }
+  .g-body {
+    padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; position: relative; z-index: 4;
+  }
+  .g-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11.5px; color: var(--muted); font-weight: 700;
+  }
+  .g-title { font-size: 18px; font-weight: 900; color: #fff; }
+  .g-desc { font-size: 12.5px; color: #b7c3d9; line-height: 1.55; flex: 1; }
+  .g-actions {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-top: 8px;
+  }
+  .g-actions .btn-gold, .g-actions .btn-ghost { height: 38px; font-size: 13px; padding: 0 12px; border-radius: 10px; }
+  .btn-disabled {
+    height: 38px; border-radius: 10px; border: 1px dashed rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.04); color: var(--muted); font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; cursor: default;
+  }
+
+  /* 其他频道视图（开发日志 / 关于工作室） */
+  .section-panel { display: none; margin-top: 22px; }
+  .section-panel.active { display: block; }
+  .panel-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px 26px; margin-bottom: 16px;
+  }
+  .panel-card h2 {
+    font-size: 20px; font-weight: 900; color: var(--gold-bright); margin-bottom: 12px;
+  }
+  .timeline-item {
+    padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid; grid-template-columns: 110px 1fr; gap: 14px; font-size: 13.5px;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .tl-ver { font-weight: 900; color: var(--gold); }
+  .tl-txt { color: #d3dced; line-height: 1.55; }
+
+  /* 弹窗（游戏详情与完整演进日志） */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center;
+    background: rgba(6, 9, 16, 0.82); backdrop-filter: blur(8px); padding: 18px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal-box {
+    width: min(680px, 95vw); max-height: 88vh; overflow-y: auto;
+    background: #141b2c; border: 1.5px solid rgba(255, 224, 130, 0.48);
+    border-radius: 20px; padding: 24px 26px; position: relative;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  .modal-x {
+    position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255, 224, 130, 0.4); background: rgba(255, 255, 255, 0.06);
+    color: var(--gold-bright); font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .modal-box h3 { font-size: 22px; font-weight: 900; color: var(--gold-bright); margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .modal-hook {
+    padding: 12px 14px; border-radius: 12px; margin-bottom: 14px;
+    background: rgba(247, 207, 104, 0.1); border: 1px solid rgba(247, 207, 104, 0.32);
+    color: #fff2cc; font-size: 13.5px; line-height: 1.6;
+  }
+  .modal-list { list-style: none; display: grid; gap: 7px; margin-bottom: 16px; }
+  .modal-list li { font-size: 13px; color: #dbe4f3; padding-left: 18px; position: relative; line-height: 1.5; }
+  .modal-list li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
+  .modal-ctrl {
+    padding: 10px 13px; border-radius: 10px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1); font-size: 12.5px; color: #c4d0e4; line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  /* 全站关站维护锁 & 内测口令锁 */
+  .gate-screen {
+    position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 35%, #172036, #090d16 72%); padding: 24px;
+  }
+  .gate-screen.show { display: flex; }
+  .gate-card {
+    width: min(420px, 92vw); padding: 30px 26px; border-radius: 20px; text-align: center;
+    background: rgba(20, 27, 44, 0.94); border: 1.5px solid rgba(255, 224, 130, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+  .gate-card h2 { font-size: 22px; font-weight: 900; color: var(--gold-bright); margin-bottom: 8px; }
+  .gate-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .gate-input {
+    width: 100%; height: 42px; border-radius: 10px; border: 1px solid rgba(247, 207, 104, 0.4);
+    background: #0d1322; color: #fff; text-align: center; font-size: 16px; letter-spacing: 0.16em;
+    outline: none; margin-bottom: 12px;
+  }
+  .gate-err { color: #fda4af; font-size: 12.5px; min-height: 18px; margin-bottom: 8px; }
+
+  footer {
+    margin-top: 44px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+
+  @keyframes goldTextFlow { to { background-position: 200% center; } }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+  @keyframes heroSheen { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(130%); } }
+  @keyframes btnShimmer { 0%, 65% { left: -120%; } 100% { left: 150%; } }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 200px; }
+    .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .game-grid.list-view .g-card { flex-direction: column; }
+    .game-grid.list-view .g-cover { width: 100%; aspect-ratio: 16/9; }
+  }
+  @media (max-width: 620px) {
+    .game-grid { grid-template-columns: 1fr; }
+    .search-wrap { width: 150px; }
+    .hero-left { padding: 22px 20px; }
+    nav.nav-links { order: 3; width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-aura"></div>
+<canvas id="goldDust"></canvas>
+
+<!-- 关站维护锁（config.js -> SITE_OPEN: false 时激活） -->
+<div class="gate-screen" id="closedGate">
+  <div class="gate-card">
+    <div style="font-size:36px;margin-bottom:8px">🔒</div>
+    <h2 id="closedTitle">内测暂歇 · 敬请期待</h2>
+    <p id="closedDesc">当前站点已由工作室管理员暂时关闭。待新版本就绪后将重新开放体验，感谢关注！</p>
+  </div>
+</div>
+
+<!-- 内测口令锁（config.js -> ACCESS_CODE 非空时激活） -->
+<div class="gate-screen" id="codeGate">
+  <div class="gate-card">
+    <div style="font-size:34px;margin-bottom:8px">🔑</div>
+    <h2 id="codeTitle">内测体验通道</h2>
+    <p id="codeDesc">本站点为私密内测版，请输入邀请口令进入游戏大厅。</p>
+    <input type="password" class="gate-input" id="codeInput" placeholder="输入邀请口令" autocomplete="off">
+    <div class="gate-err" id="codeErr"></div>
+    <button type="button" class="btn-gold" style="width:100%" id="codeSubmit">进入大厅</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="brandHome">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#ffe89e" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" fill="#f7cf68"/>
+        </svg>
+      </div>
+      <span class="brand-title" id="studioName">CANNIKIN 游戏工坊</span>
+      <span class="beta-pill"><span class="beta-dot"></span><span id="betaLabel">内测开放中</span></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <button type="button" class="nav-btn active" data-tab="games" id="navGames">游戏大厅</button>
+      <button type="button" class="nav-btn" data-tab="devlog" id="navDevlog">开发日志</button>
+      <button type="button" class="nav-btn" data-tab="studio" id="navStudio">关于工作室</button>
+      <button type="button" class="nav-btn" data-tab="videos" id="navVideos" style="display:none">视频频道</button>
+    </nav>
+
+    <div class="top-right">
+      <div class="search-wrap">
+        <span class="s-ico">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜索游戏、玩法...">
+      </div>
+      <button type="button" class="lang-btn" id="langBtn">EN / 中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 频道 1：游戏大厅 -->
+  <section class="section-panel active" id="panel-games">
+    <div class="hero" id="heroBanner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="hero-tag" id="heroBadge">🔥 旗舰主打</span>
+          <span id="heroMeta">v5.0 · 电脑 + 手机双端</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">夜班开锣 3D</h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="hero-actions">
+          <a class="btn-gold" id="heroPlayBtn" href="./yebankailuo/">▶ 立即开玩</a>
+          <button type="button" class="btn-ghost" id="heroInfoBtn">📖 玩法与版本史</button>
+        </div>
+      </div>
+      <div class="hero-right" id="heroArt"></div>
+      <div class="hero-pager">
+        <span id="heroCount">01 / 02</span>
+        <button type="button" class="pager-btn" id="heroPrev" aria-label="Previous">‹</button>
+        <button type="button" class="pager-btn" id="heroNext" aria-label="Next">›</button>
+      </div>
+    </div>
+
+    <!-- 变体 A 双维灵活筛选栏 -->
+    <div class="toolbar">
+      <div class="chip-group" id="catFilters">
+        <button type="button" class="f-chip active" data-cat="all" id="fAll">全部游戏</button>
+        <button type="button" class="f-chip" data-cat="action" id="fAction">3D 动作</button>
+        <button type="button" class="f-chip" data-cat="puzzle" id="fPuzzle">益智休闲</button>
+        <button type="button" class="f-chip" data-cat="indev" id="fIndev">开发中</button>
+      </div>
+      <div class="chip-group">
+        <button type="button" class="f-chip active" data-dev="all" id="dAll">全部设备</button>
+        <button type="button" class="f-chip" data-dev="pc" id="dPc">💻 电脑</button>
+        <button type="button" class="f-chip" data-dev="mobile" id="dMob">📱 手机</button>
+        <div class="view-toggle">
+          <button type="button" class="view-btn active" id="vGrid" title="网格视图">⊞</button>
+          <button type="button" class="view-btn" id="vList" title="列表视图">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-grid" id="gameGrid"></div>
+  </section>
+
+  <!-- 频道 2：开发日志 -->
+  <section class="section-panel" id="panel-devlog">
+    <div class="panel-card">
+      <h2 id="devlogHeading">📜 工作室版本演进全史</h2>
+      <div id="devlogList"></div>
+    </div>
+  </section>
+
+  <!-- 频道 3：关于工作室 -->
+  <section class="section-panel" id="panel-studio">
+    <div class="panel-card">
+      <h2 id="studioHeading">🏮 关于 CANNIKIN 游戏工坊</h2>
+      <p id="studioIntro" style="color:#cfd9ec;font-size:14px;line-height:1.75;margin-bottom:14px"></p>
+      <ul class="modal-list" id="studioPoints"></ul>
+    </div>
+  </section>
+
+  <!-- 频道 4：视频与社交频道（默认隐藏，config.js -> SHOW_SOCIAL: true 时启用） -->
+  <section class="section-panel" id="panel-videos">
+    <div class="panel-card">
+      <h2 id="videosHeading">🎬 官方实机预告与频道</h2>
+      <p id="videosDesc" style="color:#cfd9ec;font-size:14px;line-height:1.7"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span id="footerCopy">© 2026 CANNIKIN STUDIOS · 100% 原创独立游戏作品 · 零数据追踪</span>
+    <span id="footerSafe">🔒 私密内测模式 · 禁止搜索引擎收录</span>
+  </footer>
+</main>
+
+<!-- 游戏详情与版本日志弹窗 -->
+<div class="modal-bg" id="detailModal">
+  <div class="modal-box">
+    <button type="button" class="modal-x" id="modalClose">✕</button>
+    <h3 id="mTitle"></h3>
+    <div class="modal-sub" id="mSub"></div>
+    <div class="modal-hook" id="mHook"></div>
+    <ul class="modal-list" id="mHighlights"></ul>
+    <div class="modal-ctrl" id="mControls"></div>
+    <h4 id="mLogTitle" style="font-size:14px;color:var(--gold-bright);margin-bottom:8px"></h4>
+    <div id="mChangelog" style="margin-bottom:18px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn-gold" id="mPlayBtn" href="#">▶ 立即开玩</a>
+      <button type="button" class="btn-ghost" id="mCloseBtn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="./config.js"></script>
+<script src="./games.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* 防外部 iframe 盗链嵌入 */
+  try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) {}
+
+  var CFG = window.STUDIO_CONFIG || { SITE_OPEN: true, ACCESS_CODE: '', SHOW_SOCIAL: false };
+  var GAMES = window.STUDIO_GAMES || [];
+  var lang = 'zh';
+  try {
+    var savedLang = localStorage.getItem('ck-studio-lang');
+    if (savedLang === 'zh' || savedLang === 'en') lang = savedLang;
+  } catch (e) {}
+
+  /* 1. 关站总开关与口令门禁判定 */
+  if (!CFG.SITE_OPEN) {
+    document.getElementById('closedGate').classList.add('show');
+    return;
+  }
+  if (CFG.ACCESS_CODE && CFG.ACCESS_CODE.length > 0) {
+    var unlocked = false;
+    try { unlocked = sessionStorage.getItem('ck-beta-pass') === CFG.ACCESS_CODE; } catch (e) {}
+    if (!unlocked) {
+      var cg = document.getElementById('codeGate');
+      cg.classList.add('show');
+      var inp = document.getElementById('codeInput');
+      var err = document.getElementById('codeErr');
+      function tryUnlock() {
+        if ((inp.value || '').trim() === CFG.ACCESS_CODE) {
+          try { sessionStorage.setItem('ck-beta-pass', CFG.ACCESS_CODE); } catch (e) {}
+          cg.classList.remove('show');
+        } else {
+          err.textContent = lang === 'zh' ? '口令不正确，请向好友确认后重试' : 'Invalid passcode, please try again';
+        }
+      }
+      document.getElementById('codeSubmit').onclick = tryUnlock;
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+    }
+  }
+
+  /* 2. 原创矢量精美游戏封面生成器（零版权风险、Retina 极清、秒开） */
+  function makeCoverSVG(theme) {
+    if (theme === 'lantern') {
+      return '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs>' +
+        '<linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1628"/><stop offset="58%" stop-color="#182a45"/><stop offset="100%" stop-color="#3c231a"/></linearGradient>' +
+        '<radialGradient id="moonL" cx="24%" cy="22%" r="36%"><stop offset="0%" stop-color="#cfe8ff" stop-opacity="0.55"/><stop offset="100%" stop-color="#0b1628" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="glowL" cx="56%" cy="58%" r="48%"><stop offset="0%" stop-color="#ffae42" stop-opacity="0.45"/><stop offset="100%" stop-color="#0b1628" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="640" height="360" fill="url(#skyL)"/>' +
+        '<rect width="640" height="360" fill="url(#moonL)"/>' +
+        '<rect width="640" height="360" fill="url(#glowL)"/>' +
+        '<circle cx="152" cy="76" r="30" fill="#eaf5ff" opacity="0.92"/>' +
+        /* 悬崖峭壁与层叠飞檐剪影 */
+        '<path d="M0 360 L0 120 L95 160 L150 220 L150 360 Z" fill="#101a2a"/>' +
+        '<path d="M640 360 L640 96 L525 148 L475 210 L475 360 Z" fill="#101a2a"/>' +
+        /* 左侧三层阁楼 */
+        '<rect x="26" y="155" width="98" height="110" fill="#23181a" stroke="#f7cf68" stroke-opacity="0.35"/>' +
+        '<path d="M10 158 L75 126 L140 158 Z" fill="#182436" stroke="#f7cf68" stroke-width="1.5"/>' +
+        '<path d="M16 205 L75 182 L134 205 Z" fill="#182436" stroke="#f7cf68" stroke-width="1.2"/>' +
+        '<rect x="44" y="166" width="24" height="22" rx="2" fill="#ffb84d"/><rect x="82" y="166" width="24" height="22" rx="2" fill="#ff9e38"/>' +
+        '<rect x="44" y="216" width="24" height="24" rx="2" fill="#ffae42"/><rect x="82" y="216" width="24" height="24" rx="2" fill="#ffd268"/>' +
+        /* 右侧高崖层叠阁楼 */
+        '<rect x="496" y="124" width="114" height="145" fill="#23181a" stroke="#f7cf68" stroke-opacity="0.35"/>' +
+        '<path d="M478 128 L553 92 L628 128 Z" fill="#182436" stroke="#f7cf68" stroke-width="1.5"/>' +
+        '<path d="M484 182 L553 156 L622 182 Z" fill="#182436" stroke="#f7cf68" stroke-width="1.2"/>' +
+        '<rect x="518" y="138" width="28" height="24" rx="2" fill="#ffc45c"/><rect x="560" y="138" width="28" height="24" rx="2" fill="#ff9a32"/>' +
+        '<rect x="518" y="194" width="28" height="26" rx="2" fill="#ffae42"/><rect x="560" y="194" width="28" height="26" rx="2" fill="#ffe082"/>' +
+        /* 中央石桥与湿润倒影 */
+        '<path d="M140 288 Q320 236 500 288 L500 360 L140 360 Z" fill="#1b2638" stroke="#f7cf68" stroke-opacity="0.45" stroke-width="2"/>' +
+        '<ellipse cx="320" cy="316" rx="140" ry="18" fill="#ffb84d" opacity="0.18"/>' +
+        /* 高空灯笼长链 */
+        '<path d="M124 156 Q320 218 496 132" fill="none" stroke="#181210" stroke-width="2"/>' +
+        '<circle cx="195" cy="176" r="7" fill="#ff5a2c"/><circle cx="255" cy="186" r="7" fill="#ffd268"/>' +
+        '<circle cx="320" cy="186" r="8" fill="#ff5a2c"/><circle cx="385" cy="174" r="7" fill="#ffd268"/>' +
+        '<circle cx="445" cy="154" r="7" fill="#ff5a2c"/>' +
+        /* 升空孔明灯群 */
+        '<g fill="#ffd570" opacity="0.9">' +
+        '<rect x="220" y="110" width="9" height="12" rx="3"/><rect x="275" y="72" width="11" height="14" rx="3"/>' +
+        '<rect x="345" y="102" width="8" height="11" rx="2"/><rect x="405" y="64" width="10" height="13" rx="3"/>' +
+        '<rect x="295" y="142" width="7" height="10" rx="2"/><rect x="372" y="138" width="8" height="10" rx="2"/>' +
+        '</g>' +
+        /* 斗笠打更人剪影与金尺弧光 */
+        '<path d="M275 262 Q330 226 392 252" fill="none" stroke="#ffe58f" stroke-width="4" stroke-linecap="round" opacity="0.88"/>' +
+        '<path d="M294 252 L322 242 L350 252 Z" fill="#d9a548"/>' +
+        '<circle cx="322" cy="259" r="7" fill="#182032"/><rect x="312" y="266" width="20" height="28" rx="6" fill="#1e2d48"/>' +
+        '</svg>';
+    }
+    if (theme === 'book') {
+      return '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs><linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f1b2d"/><stop offset="100%" stop-color="#19334d"/></linearGradient></defs>' +
+        '<rect width="640" height="360" fill="url(#bgB)"/>' +
+        '<circle cx="480" cy="90" r="120" fill="#38bdf8" opacity="0.14"/>' +
+        '<circle cx="170" cy="280" r="130" fill="#f7cf68" opacity="0.12"/>' +
+        '<g transform="translate(175,92)">' +
+        '<rect x="18" y="118" width="250" height="38" rx="8" fill="#2a4d6e" stroke="#7dd3fc" stroke-width="2"/>' +
+        '<rect x="38" y="76" width="210" height="38" rx="8" fill="#8b3a2b" stroke="#f7cf68" stroke-width="2"/>' +
+        '<rect x="64" y="34" width="160" height="38" rx="8" fill="#1f6f68" stroke="#5eead4" stroke-width="2"/>' +
+        '<rect x="96" y="0" width="96" height="30" rx="6" fill="#d99b38" stroke="#ffe89e" stroke-width="2"/>' +
+        '</g>' +
+        '<text x="320" y="295" text-anchor="middle" fill="#bfe8ff" font-size="18" font-weight="800" font-family="PingFang SC,sans-serif">DESKTOP EDITION · 桌面端网页直玩</text>' +
+        '</svg>';
+    }
+    return '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a191f"/><stop offset="100%" stop-color="#132e2e"/></linearGradient></defs>' +
+      '<rect width="640" height="360" fill="url(#bgC)"/>' +
+      '<circle cx="465" cy="92" r="46" fill="#d8f3ee" opacity="0.82"/>' +
+      '<g stroke="#2d6a5a" stroke-width="9" stroke-linecap="round" opacity="0.72">' +
+      '<line x1="70" y1="0" x2="55" y2="360"/><line x1="115" y1="0" x2="108" y2="360"/>' +
+      '<line x1="540" y1="0" x2="558" y2="360"/><line x1="585" y1="0" x2="598" y2="360"/>' +
+      '</g>' +
+      '<path d="M210 260 L210 155 L430 155 L430 260" fill="none" stroke="#9e2a2b" stroke-width="14"/>' +
+      '<path d="M175 160 L320 112 L465 160 Z" fill="#182b33" stroke="#5eead4" stroke-opacity="0.5" stroke-width="2"/>' +
+      '<text x="320" y="314" text-anchor="middle" fill="#a7f3d0" font-size="17" font-weight="800" font-family="PingFang SC,sans-serif">IN DEVELOPMENT · 企划筹备中</text>' +
+      '</svg>';
+  }
+
+  /* 3. 双语文案表 */
+  var I18N = {
+    zh: {
+      navGames: '游戏大厅', navDevlog: '开发日志', navStudio: '关于工作室', navVideos: '视频频道',
+      searchPh: '搜索游戏、玩法...', langBtn: 'EN / 中文',
+      heroBadge: '🔥 旗舰主打', playNow: '▶ 立即开玩', guideLog: '📖 玩法与版本史',
+      fAll: '全部游戏', fAction: '3D 动作', fPuzzle: '益智休闲', fIndev: '开发中',
+      dAll: '全部设备', dPc: '💻 电脑', dMob: '📱 手机',
+      cardPlay: '▶ 开玩', cardInfo: 'ⓘ 详情', cardSoon: '筹备中',
+      devlogHeading: '📜 工作室版本演进全史',
+      studioHeading: '🏮 关于 CANNIKIN 游戏工坊',
+      studioIntro: '独立原创网页 3D / 轻动作游戏工作室。专注打造免安装、电脑与手机双端丝滑直玩、兼具东方美学与爽快手感的精品原创游戏。',
+      studioPoints: [
+        '100% 原创代码与传统文化公有领域题材，严格遵守全球商业平台版权合规标准',
+        '纯前端 WebGL 轻量引擎，零后端、不收集任何玩家隐私数据，进度全部本地保存',
+        '所有作品持续迭代打磨，逐步面向 itch.io、微信/抖音小游戏、TapTap 与 Steam 等主流平台'
+      ],
+      videosHeading: '🎬 官方实机预告与频道',
+      videosDesc: '正式运营后将在此展示 YouTube 与抖音实机预告片与攻略视频。',
+      footerCopy: '© 2026 CANNIKIN STUDIOS · 100% 原创独立游戏 · 零数据追踪',
+      footerSafe: '🔒 私密内测模式 · 禁止搜索引擎收录',
+      mLogTitle: '版本演进记录', close: '关闭',
+      devPcMob: '💻 电脑 + 📱 手机', devPc: '💻 仅电脑端', devMob: '📱 手机端',
+      emptyTxt: '没有匹配的游戏，试试切换上方筛选条件吧。'
+    },
+    en: {
+      navGames: 'Games', navDevlog: 'Devlog', navStudio: 'Studio', navVideos: 'Videos',
+      searchPh: 'Search games, genres...', langBtn: '中文 / EN',
+      heroBadge: '🔥 FEATURED', playNow: '▶ Play Now', guideLog: '📖 Guide & Changelog',
+      fAll: 'All Games', fAction: '3D Action', fPuzzle: 'Casual', fIndev: 'In Dev',
+      dAll: 'All Devices', dPc: '💻 PC', dMob: '📱 Mobile',
+      cardPlay: '▶ Play', cardInfo: 'ⓘ Info', cardSoon: 'Coming Soon',
+      devlogHeading: '📜 Studio Release Chronicle',
+      studioHeading: '🏮 About CANNIKIN STUDIOS',
+      studioIntro: 'Independent studio crafting zero-install 3D WebGL action and web games with crisp dual-platform PC & mobile controls.',
+      studioPoints: [
+        '100% original code & public-domain cultural themes — built for clean commercial platform compliance',
+        'Lightweight client-side WebGL with zero tracking and zero personal data collection',
+        'Actively expanding toward itch.io, TapTap, mini-game platforms, and Steam'
+      ],
+      videosHeading: '🎬 Trailers & Official Channels',
+      videosDesc: 'Official YouTube & Douyin gameplay trailers will appear here upon public launch.',
+      footerCopy: '© 2026 CANNIKIN STUDIOS · 100% Original Indie Games · Zero Tracking',
+      footerSafe: '🔒 Private Beta · Search Indexing Disabled',
+      mLogTitle: 'Version History', close: 'Close',
+      devPcMob: '💻 PC + 📱 Mobile', devPc: '💻 PC Only', devMob: '📱 Mobile',
+      emptyTxt: 'No matching games found. Try another filter.'
+    }
+  };
+
+  function T(k) { return (I18N[lang] && I18N[lang][k]) || k; }
+  function L(obj) { return typeof obj === 'string' ? obj : (obj[lang] || obj.zh || ''); }
+
+  /* 4. 状态与渲染 */
+  var state = { tab: 'games', cat: 'all', dev: 'all', view: 'grid', q: '', heroIdx: 0 };
+  var featuredList = GAMES.filter(function (g) { return g.featured; });
+  if (!featuredList.length) featuredList = GAMES.slice(0, 1);
+
+  if (CFG.SHOW_SOCIAL) document.getElementById('navVideos').style.display = '';
+
+  function deviceText(devs) {
+    if (devs.indexOf('pc') !== -1 && devs.indexOf('mobile') !== -1) return T('devPcMob');
+    if (devs.indexOf('pc') !== -1) return T('devPc');
+    return T('devMob');
+  }
+
+  function renderHero() {
+    var g = featuredList[state.heroIdx % featuredList.length];
+    document.getElementById('heroBadge').textContent = T('heroBadge');
+    document.getElementById('heroMeta').textContent = g.version + ' · ' + deviceText(g.devices);
+    document.getElementById('heroTitle').textContent = L(g.title);
+    document.getElementById('heroSub').textContent = L(g.hook);
+    var pBtn = document.getElementById('heroPlayBtn');
+    pBtn.textContent = T('playNow');
+    pBtn.href = g.playUrl || '#';
+    if (g.playUrl && g.playUrl.indexOf('http') === 0) { pBtn.target = '_blank'; pBtn.rel = 'noopener noreferrer'; }
+    else { pBtn.removeAttribute('target'); pBtn.removeAttribute('rel'); }
+    document.getElementById('heroInfoBtn').textContent = T('guideLog');
+    document.getElementById('heroInfoBtn').onclick = function () { openModal(g); };
+    document.getElementById('heroArt').innerHTML = makeCoverSVG(g.coverTheme);
+    document.getElementById('heroCount').textContent = '0' + (state.heroIdx + 1) + ' / 0' + featuredList.length;
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById('gameGrid');
+    grid.classList.toggle('list-view', state.view === 'list');
+    var q = state.q.trim().toLowerCase();
+    var filtered = GAMES.filter(function (g) {
+      if (state.cat !== 'all' && g.category !== state.cat) return false;
+      if (state.dev !== 'all' && g.devices.indexOf(state.dev) === -1) return false;
+      if (q) {
+        var hay = (L(g.title) + ' ' + L(g.subtitle) + ' ' + L(g.genreLabel) + ' ' + L(g.hook)).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--muted)">' + T('emptyTxt') + '</div>';
+      return;
+    }
+
+    grid.innerHTML = '';
+    filtered.forEach(function (g) {
+      var card = document.createElement('article');
+      card.className = 'g-card';
+      var isExternal = g.playUrl && g.playUrl.indexOf('http') === 0;
+      var playHtml = g.status === 'live'
+        ? '<a class="btn-gold" href="' + g.playUrl + '"' + (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + T('cardPlay') + '</a>'
+        : '<span class="btn-disabled">' + T('cardSoon') + '</span>';
+
+      card.innerHTML =
+        '<div class="g-cover">' +
+          makeCoverSVG(g.coverTheme) +
+          '<span class="g-ver ' + (g.status === 'indev' ? 'indev' : '') + '">' + g.version + '</span>' +
+        '</div>' +
+        '<div class="g-body">' +
+          '<div class="g-meta"><span>' + L(g.genreLabel) + '</span><span>' + deviceText(g.devices) + '</span></div>' +
+          '<div class="g-title">' + L(g.title) + '</div>' +
+          '<div class="g-desc">' + L(g.subtitle) + ' — ' + L(g.hook) + '</div>' +
+          '<div class="g-actions">' +
+            playHtml +
+            '<button type="button" class="btn-ghost" data-info="' + g.id + '">' + T('cardInfo') + '</button>' +
+          '</div>' +
+        '</div>';
+
+      /* 光标跟随黄金流光边框 */
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+      card.querySelector('[data-info]').onclick = function () { openModal(g); };
+      grid.appendChild(card);
+    });
+  }
+
+  function renderDevlogAndStudio() {
+    document.getElementById('devlogHeading').textContent = T('devlogHeading');
+    var dl = document.getElementById('devlogList');
+    dl.innerHTML = '';
+    GAMES.forEach(function (g) {
+      (g.changelog || []).forEach(function (item) {
+        var row = document.createElement('div');
+        row.className = 'timeline-item';
+        row.innerHTML = '<div class="tl-ver">' + L(g.title).split(' ')[0] + ' · ' + item.ver + '</div>' +
+          '<div class="tl-txt">' + L(item) + '</div>';
+        dl.appendChild(row);
+      });
+    });
+
+    document.getElementById('studioHeading').textContent = T('studioHeading');
+    document.getElementById('studioIntro').textContent = T('studioIntro');
+    var sp = document.getElementById('studioPoints');
+    sp.innerHTML = '';
+    T('studioPoints').forEach(function (pt) {
+      var li = document.createElement('li'); li.textContent = pt; sp.appendChild(li);
+    });
+    document.getElementById('videosHeading').textContent = T('videosHeading');
+    document.getElementById('videosDesc').textContent = T('videosDesc');
+  }
+
+  function openModal(g) {
+    document.getElementById('mTitle').textContent = L(g.title) + ' · ' + g.version;
+    document.getElementById('mSub').textContent = L(g.genreLabel) + ' · ' + deviceText(g.devices);
+    document.getElementById('mHook').textContent = L(g.hook);
+    var hl = document.getElementById('mHighlights');
+    hl.innerHTML = '';
+    (g.highlights[lang] || g.highlights.zh || []).forEach(function (h) {
+      var li = document.createElement('li'); li.textContent = h; hl.appendChild(li);
+    });
+    document.getElementById('mControls').textContent = L(g.controls);
+    document.getElementById('mLogTitle').textContent = T('mLogTitle');
+    var cl = document.getElementById('mChangelog');
+    cl.innerHTML = '';
+    (g.changelog || []).forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'timeline-item';
+      row.innerHTML = '<div class="tl-ver">' + c.ver + '</div><div class="tl-txt">' + L(c) + '</div>';
+      cl.appendChild(row);
+    });
+    var mp = document.getElementById('mPlayBtn');
+    if (g.status === 'live' && g.playUrl) {
+      mp.style.display = '';
+      mp.textContent = T('playNow');
+      mp.href = g.playUrl;
+      if (g.playUrl.indexOf('http') === 0) { mp.target = '_blank'; mp.rel = 'noopener noreferrer'; }
+      else { mp.removeAttribute('target'); mp.removeAttribute('rel'); }
+    } else {
+      mp.style.display = 'none';
+    }
+    document.getElementById('mCloseBtn').textContent = T('close');
+    document.getElementById('detailModal').classList.add('show');
+  }
+
+  function renderAll() {
+    document.getElementById('studioName').textContent = lang === 'zh' ? (CFG.STUDIO_NAME_ZH || 'CANNIKIN 游戏工坊') : (CFG.STUDIO_NAME_EN || 'CANNIKIN STUDIOS');
+    document.getElementById('betaLabel').textContent = lang === 'zh' ? (CFG.BETA_LABEL_ZH || '内测开放中') : (CFG.BETA_LABEL_EN || 'Private Beta');
+    document.getElementById('navGames').textContent = T('navGames');
+    document.getElementById('navDevlog').textContent = T('navDevlog');
+    document.getElementById('navStudio').textContent = T('navStudio');
+    document.getElementById('navVideos').textContent = T('navVideos');
+    document.getElementById('searchInput').placeholder = T('searchPh');
+    document.getElementById('langBtn').textContent = T('langBtn');
+    document.getElementById('fAll').textContent = T('fAll');
+    document.getElementById('fAction').textContent = T('fAction');
+    document.getElementById('fPuzzle').textContent = T('fPuzzle');
+    document.getElementById('fIndev').textContent = T('fIndev');
+    document.getElementById('dAll').textContent = T('dAll');
+    document.getElementById('dPc').textContent = T('dPc');
+    document.getElementById('dMob').textContent = T('dMob');
+    document.getElementById('footerCopy').textContent = T('footerCopy');
+    document.getElementById('footerSafe').textContent = T('footerSafe');
+    renderHero();
+    renderGrid();
+    renderDevlogAndStudio();
+  }
+
+  /* 5. 事件绑定 */
+  document.getElementById('brandHome').onclick = function () { switchTab('games'); };
+  function switchTab(t) {
+    state.tab = t;
+    document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === t); });
+    document.querySelectorAll('.section-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + t); });
+  }
+  document.querySelectorAll('.nav-btn').forEach(function (b) {
+    b.onclick = function () { switchTab(b.dataset.tab); };
+  });
+  document.getElementById('heroPrev').onclick = function () {
+    state.heroIdx = (state.heroIdx - 1 + featuredList.length) % featuredList.length;
+    renderHero();
+  };
+  document.getElementById('heroNext').onclick = function () {
+    state.heroIdx = (state.heroIdx + 1) % featuredList.length;
+    renderHero();
+  };
+  document.querySelectorAll('[data-cat]').forEach(function (b) {
+    b.onclick = function () {
+      state.cat = b.dataset.cat;
+      document.querySelectorAll('[data-cat]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      renderGrid();
+    };
+  });
+  document.querySelectorAll('[data-dev]').forEach(function (b) {
+    b.onclick = function () {
+      state.dev = b.dataset.dev;
+      document.querySelectorAll('[data-dev]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      renderGrid();
+    };
+  });
+  document.getElementById('vGrid').onclick = function () {
+    state.view = 'grid';
+    document.getElementById('vGrid').classList.add('active');
+    document.getElementById('vList').classList.remove('active');
+    renderGrid();
+  };
+  document.getElementById('vList').onclick = function () {
+    state.view = 'list';
+    document.getElementById('vList').classList.add('active');
+    document.getElementById('vGrid').classList.remove('active');
+    renderGrid();
+  };
+  document.getElementById('searchInput').oninput = function (e) {
+    state.q = e.target.value || '';
+    if (state.tab !== 'games') switchTab('games');
+    renderGrid();
+  };
+  document.getElementById('langBtn').onclick = function () {
+    lang = (lang === 'zh') ? 'en' : 'zh';
+    try { localStorage.setItem('ck-studio-lang', lang); } catch (e) {}
+    renderAll();
+  };
+  document.getElementById('modalClose').onclick = function () { document.getElementById('detailModal').classList.remove('show'); };
+  document.getElementById('mCloseBtn').onclick = function () { document.getElementById('detailModal').classList.remove('show'); };
+  document.getElementById('detailModal').addEventListener('click', function (e) {
+    if (e.target === this) this.classList.remove('show');
+  });
+
+  /* 6. 轻量级黄金闪烁星尘动画（60fps 纯 Canvas，极低功耗） */
+  var dust = document.getElementById('goldDust');
+  var dctx = dust.getContext && dust.getContext('2d');
+  if (dctx) {
+    var pts = [];
+    function resizeDust() {
+      dust.width = window.innerWidth; dust.height = window.innerHeight;
+    }
+    resizeDust();
+    window.addEventListener('resize', resizeDust);
+    for (var i = 0; i < 36; i++) {
+      pts.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 0.9 + Math.random() * 1.8,
+        vy: -0.15 - Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    function tickDust(t) {
+      dctx.clearRect(0, 0, dust.width, dust.height);
+      for (var k = 0; k < pts.length; k++) {
+        var p = pts[k];
+        p.y += p.vy;
+        if (p.y < -6) { p.y = dust.height + 6; p.x = Math.random() * dust.width; }
+        var op = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.phase));
+        dctx.fillStyle = 'rgba(255, 224, 130, ' + op.toFixed(2) + ')';
+        dctx.beginPath(); dctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); dctx.fill();
+      }
+      requestAnimationFrame(tickDust);
+    }
+    requestAnimationFrame(tickDust);
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
