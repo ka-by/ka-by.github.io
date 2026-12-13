@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self' data: blob:; object-src 'none'; base-uri 'self';">
 <script src="../config.js?v=20261213a"></script>
 <script>
 (function(){
@@ -22,13 +22,22 @@
   }
 })();
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="夜班开锣">
+<meta name="theme-color" content="#10182b">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="../assets/covers/yebankailuo.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310182b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23d99b38' stroke='%23ffe07d' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23b5332a'/%3E%3C/svg%3E">
 <title>夜班开锣</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
   html, body {
+    position: fixed; inset: 0;
     width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+    overscroll-behavior: none;
     background: #10182b;
     font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
     color: #f6efe2;
@@ -764,6 +773,90 @@
     .wmap-themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; margin-top: 8px; }
     .wp-btn { padding: 3px 7px; font-size: 10px; }
   }
+
+  /* =====================================================================
+   * v5.1 手机全屏按钮 + iOS 桌面全屏指引 + 竖屏/横屏自动适配布局
+   * ===================================================================== */
+  #fsBtn { border-color: rgba(94, 242, 255, 0.62); color: #a5f8ff; }
+  body.is-standalone #fsBtn { display: none !important; }
+  #fsGuideToast {
+    display: none; position: fixed; inset: 0; z-index: 120;
+    align-items: center; justify-content: center; padding: 18px;
+    background: rgba(6, 10, 20, 0.78); backdrop-filter: blur(8px);
+  }
+  #fsGuideToast.show { display: flex; }
+  .fsg-box {
+    max-width: 360px; width: 92vw; text-align: left;
+    background: linear-gradient(180deg, rgba(20, 31, 56, 0.97), rgba(11, 17, 32, 0.98));
+    border: 1.5px solid #ffd666; border-radius: 16px; padding: 18px 18px 15px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.7); color: #f6efe2;
+  }
+  .fsg-title { font-size: 16px; font-weight: 900; color: #ffd666; margin-bottom: 8px; }
+  .fsg-step { font-size: 13px; line-height: 1.6; color: #e8decb; margin-bottom: 6px; }
+  .fsg-step b { color: #7ef6ff; }
+  .fsg-close {
+    margin-top: 10px; width: 100%; height: 36px; border-radius: 10px; border: 0;
+    background: linear-gradient(180deg, #ffe07d, #d99b38); color: #1a1208;
+    font-weight: 900; font-size: 13.5px; cursor: pointer;
+  }
+
+  /* 手机竖屏（Portrait）专属无遮挡自适应排布：转竖屏自动收紧、转横屏自动展开 */
+  @media (orientation: portrait) and (max-width: 620px) {
+    body.ui-mobile #topBar {
+      top: max(8px, env(safe-area-inset-top));
+      right: max(10px, env(safe-area-inset-right));
+      gap: 4px;
+    }
+    body.ui-mobile .chip { height: 25px; padding: 0 7px; font-size: 10.5px; }
+    body.ui-mobile #topLeft {
+      top: max(8px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left));
+      gap: 4px;
+    }
+    body.ui-mobile .stat-pill { min-width: 42px; padding: 2px 6px; }
+    body.ui-mobile .stat-pill .val { font-size: 12px; }
+    body.ui-mobile #hpPanel {
+      left: max(10px, env(safe-area-inset-left));
+      top: max(44px, calc(env(safe-area-inset-top) + 36px));
+      width: 136px; padding: 4px 8px;
+    }
+    body.ui-mobile #styleBox {
+      left: max(10px, env(safe-area-inset-left));
+      top: max(84px, calc(env(safe-area-inset-top) + 76px));
+    }
+    body.ui-mobile #perkRow {
+      left: max(10px, env(safe-area-inset-left));
+      top: max(126px, calc(env(safe-area-inset-top) + 118px));
+      max-width: 150px;
+    }
+    body.ui-mobile #minimapWrap {
+      width: 68px; height: 68px;
+      right: max(10px, env(safe-area-inset-right));
+      top: max(42px, calc(env(safe-area-inset-top) + 34px));
+    }
+    body.ui-mobile #bossBarWrap {
+      top: max(42px, calc(env(safe-area-inset-top) + 34px));
+      width: min(200px, 46vw);
+      padding: 4px 8px;
+    }
+    body.ui-mobile #banner {
+      top: max(86px, calc(env(safe-area-inset-top) + 78px));
+      max-width: 88vw; white-space: normal; text-align: center;
+    }
+    body.ui-mobile #skills {
+      right: max(8px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: scale(0.85);
+      transform-origin: right bottom;
+    }
+    body.ui-mobile .upg-grid { grid-template-columns: 1fr; gap: 7px; }
+    body.ui-mobile .upg-item {
+      display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px;
+    }
+    body.ui-mobile .upg-icon { margin-bottom: 0; font-size: 22px; flex-shrink: 0; }
+    body.ui-mobile #menu .card { padding: 14px 12px 12px; width: 94vw; }
+    body.ui-mobile #menu .btn-row { gap: 6px; }
+  }
 </style>
 </head>
 <body class="ui-desktop">
@@ -781,7 +874,17 @@
   <button type="button" class="chip" id="uiModeBtn">布局：💻 电脑版</button>
   <button type="button" class="chip active" id="langZh">中文</button>
   <button type="button" class="chip" id="langEn">EN</button>
+  <button type="button" class="chip" id="fsBtn">⛶ 全屏</button>
   <button type="button" class="chip" id="pauseBtn" data-i18n="pauseBtnPc">暂停 (P)</button>
+</div>
+<div id="fsGuideToast" role="dialog" aria-modal="true">
+  <div class="fsg-box">
+    <div class="fsg-title" id="fsgTitle">📱 手机满屏无边框打开方法</div>
+    <div class="fsg-step" id="fsgStep1">1. 点击浏览器底部或右上角的 <b>【分享 ⬆️】</b> 按钮（或 <b>⋯ 菜单</b>）。</div>
+    <div class="fsg-step" id="fsgStep2">2. 往下滑点击 <b>【添加到主屏幕】</b>。</div>
+    <div class="fsg-step" id="fsgStep3">3. 从手机桌面点开游戏图标，即可<b>去掉浏览器上下栏、100% 满屏横竖自由畅玩</b>！</div>
+    <button type="button" class="fsg-close" id="fsgCloseBtn">我知道了</button>
+  </div>
 </div>
 
 <div id="hud">
@@ -3852,8 +3955,17 @@ if (!window.__SITE_LOCKED) {
   'use strict';
 
   var canvas = document.getElementById('game');
-  var initW = window.innerWidth || document.documentElement.clientWidth || 960;
-  var initH = window.innerHeight || document.documentElement.clientHeight || 600;
+  function getViewportSize() {
+    var vv = window.visualViewport;
+    var w = Math.round((vv && vv.width) || document.documentElement.clientWidth || window.innerWidth || 960);
+    var h = Math.round((vv && vv.height) || document.documentElement.clientHeight || window.innerHeight || 600);
+    if (window.innerWidth && Math.abs(w - window.innerWidth) > 120) w = window.innerWidth;
+    if (window.innerHeight && Math.abs(h - window.innerHeight) > 160) h = window.innerHeight;
+    return { w: Math.max(1, w), h: Math.max(1, h) };
+  }
+  var _initVP = getViewportSize();
+  var initW = _initVP.w;
+  var initH = _initVP.h;
 
   function showCompatError(msg) {
     var div = document.createElement('div');
@@ -3952,17 +4064,95 @@ if (!window.__SITE_LOCKED) {
   scene.add(impactFlashLight);
   var impactFlashT = 0;
 
+  /* 横竖屏自适应视野（Hor+）：横屏保持原汁原味视角，竖屏自动拓宽水平视野，角色与场景绝不拉伸或被裁切 */
+  function getAdaptiveFov(baseFov) {
+    var asp = camera.aspect || 1;
+    if (asp >= 1.15) return baseFov;
+    var eff = Math.pow(Math.max(0.38, asp) / 1.15, 0.62);
+    var rad = baseFov * Math.PI / 180;
+    var out = Math.atan(Math.tan(rad * 0.5) / eff) * 2 * 180 / Math.PI;
+    return Math.min(86, out);
+  }
+
   function handleResize() {
-    var w = window.innerWidth || document.documentElement.clientWidth || 960;
-    var h = window.innerHeight || document.documentElement.clientHeight || 600;
-    camera.aspect = w / Math.max(1, h);
+    var vp = getViewportSize();
+    var w = vp.w, h = vp.h;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
   }
-  window.addEventListener('resize', handleResize);
+  function scheduleMultiResize() {
+    handleResize();
+    setTimeout(handleResize, 60);
+    setTimeout(handleResize, 180);
+    setTimeout(handleResize, 420);
+  }
+  window.addEventListener('resize', scheduleMultiResize);
+  window.addEventListener('orientationchange', scheduleMultiResize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleMultiResize);
+  }
   if (typeof ResizeObserver !== 'undefined') {
     try { new ResizeObserver(handleResize).observe(document.body); } catch (e) {}
   }
+
+  /* 全屏与桌面 App 模式检测与一键全屏按钮 */
+  (function setupFullscreenBtn() {
+    function checkStandalone() {
+      var isSA = !!(window.navigator.standalone ||
+        (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)));
+      document.body.classList.toggle('is-standalone', isSA);
+    }
+    checkStandalone();
+    var fsBtn = document.getElementById('fsBtn');
+    var fsToast = document.getElementById('fsGuideToast');
+    var fsgClose = document.getElementById('fsgCloseBtn');
+    function syncFsLabel() {
+      checkStandalone();
+      if (!fsBtn) return;
+      var inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      var en = (window.NY_LANG && NY_LANG.get && NY_LANG.get() === 'en');
+      fsBtn.textContent = inFs ? (en ? '⛶ Exit' : '⛶ 退出全屏') : (en ? '⛶ Fullscreen' : '⛶ 全屏');
+    }
+    document.addEventListener('fullscreenchange', function () { syncFsLabel(); scheduleMultiResize(); });
+    document.addEventListener('webkitfullscreenchange', function () { syncFsLabel(); scheduleMultiResize(); });
+    if (fsgClose && fsToast) {
+      fsgClose.addEventListener('click', function () { fsToast.classList.remove('show'); });
+      fsToast.addEventListener('click', function (e) { if (e.target === fsToast) fsToast.classList.remove('show'); });
+    }
+    if (fsBtn) {
+      fsBtn.addEventListener('click', function () {
+        var docEl = document.documentElement;
+        var inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (inFs) {
+          if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          return;
+        }
+        var req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+        if (req) {
+          try {
+            var p = req.call(docEl);
+            if (p && p.then) {
+              p.then(function () {
+                if (screen.orientation && screen.orientation.unlock) {
+                  try { screen.orientation.unlock(); } catch (e) {}
+                }
+                scheduleMultiResize();
+              }).catch(function () {
+                if (fsToast) fsToast.classList.add('show');
+              });
+            }
+            return;
+          } catch (e) {}
+        }
+        if (fsToast) fsToast.classList.add('show');
+      });
+    }
+    setInterval(syncFsLabel, 1200);
+    syncFsLabel();
+  })();
 
   /* ---------- WebAudio 合成音效 ---------- */
   var actx = null;
@@ -7540,11 +7730,13 @@ if (!window.__SITE_LOCKED) {
       aimRingGroup.visible = false;
       cursorRing.visible = false;
       var orbitA = Math.sin(totalTime * 0.25) * 0.42;
-      if (Math.abs(camera.fov - 42) > 0.05) {
-        camera.fov += (42 - camera.fov) * (1 - Math.exp(-5 * rawDt));
+      var menuTargetFov = getAdaptiveFov(42);
+      if (Math.abs(camera.fov - menuTargetFov) > 0.05) {
+        camera.fov += (menuTargetFov - camera.fov) * (1 - Math.exp(-6 * rawDt));
         camera.updateProjectionMatrix();
       }
-      camera.position.set(Math.sin(orbitA) * 14.5, menuGroundY + 6.4, Math.cos(orbitA) * 14.5 + 1.2);
+      var menuDist = (camera.aspect < 1) ? (14.5 / Math.pow(Math.max(0.42, camera.aspect), 0.22)) : 14.5;
+      camera.position.set(Math.sin(orbitA) * menuDist, menuGroundY + 6.4, Math.cos(orbitA) * menuDist + 1.2);
       camera.lookAt(0, menuGroundY + 2.2, -3.5);
       renderer.render(scene, camera);
       return;
@@ -7988,7 +8180,7 @@ if (!window.__SITE_LOCKED) {
       /* ---------- 三视角 + 360° 右键自由环绕相机（实时随主角高度抬升 + 防穿入建筑内壁！） ---------- */
       camZoom += (camZoomTarget - camZoom) * (1 - Math.exp(-9 * rawDt));
       fovPunch *= Math.exp(-8.5 * rawDt);
-      var targetFov = curCamMode.fov + fovPunch;
+      var targetFov = getAdaptiveFov(curCamMode.fov) + fovPunch;
       if (Math.abs(camera.fov - targetFov) > 0.03) {
         camera.fov += (targetFov - camera.fov) * (1 - Math.exp(-10 * rawDt));
         camera.updateProjectionMatrix();

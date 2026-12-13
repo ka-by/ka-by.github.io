@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self' data: blob:; object-src 'none'; base-uri 'self';">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CANNIKIN">
+<meta name="theme-color" content="#0c101a">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./assets/covers/yebankailuo.jpg">
 <title>CANNIKIN STUDIOS · Indie Game Portal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101522'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='none' stroke='%23f7cf68' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f7cf68'/%3E%3C/svg%3E">
 <style>
@@ -784,6 +791,15 @@
     return makeCoverSVG(g.coverTheme);
   }
 
+  function resolvePlayUrl(url) {
+    if (!url) return '#';
+    var isMob = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent || '') ||
+      !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches);
+    if (isMob && url.indexOf('/dabanshu/play.html') !== -1) {
+      return url.replace('/dabanshu/play.html', '/dabanshu/game/');
+    }
+    return url;
+  }
   function renderHero() {
     var g = featuredList[state.heroIdx % featuredList.length];
     document.getElementById('heroBadge').textContent = T('heroBadge');
@@ -792,7 +808,7 @@
     document.getElementById('heroSub').textContent = L(g.hook);
     var pBtn = document.getElementById('heroPlayBtn');
     pBtn.textContent = T('playNow');
-    pBtn.href = g.playUrl || '#';
+    pBtn.href = resolvePlayUrl(g.playUrl);
     if (g.playUrl && g.playUrl.indexOf('http') === 0) { pBtn.target = '_blank'; pBtn.rel = 'noopener noreferrer'; }
     else { pBtn.removeAttribute('target'); pBtn.removeAttribute('rel'); }
     document.getElementById('heroInfoBtn').textContent = T('guideLog');
@@ -830,7 +846,7 @@
         ? '<a class="btn-ghost" href="' + g.guideUrl + '"' + (isGuideExt ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + T('cardGuide') + '</a>'
         : '';
       var playHtml = g.status === 'live'
-        ? '<a class="btn-gold" href="' + g.playUrl + '"' + (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + T('cardPlay') + '</a>'
+        ? '<a class="btn-gold" href="' + resolvePlayUrl(g.playUrl) + '"' + (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + T('cardPlay') + '</a>'
         : (g.status === 'media'
           ? '<button type="button" class="btn-gold" data-open-media="' + g.id + '">' + T('cardWatch') + '</button>'
           : '<span class="btn-disabled">' + T('cardSoon') + '</span>');
@@ -929,7 +945,7 @@
     if (g.status === 'live' && g.playUrl) {
       mp.style.display = '';
       mp.textContent = T('playNow');
-      mp.href = g.playUrl;
+      mp.href = resolvePlayUrl(g.playUrl);
       if (g.playUrl.indexOf('http') === 0) { mp.target = '_blank'; mp.rel = 'noopener noreferrer'; }
       else { mp.removeAttribute('target'); mp.removeAttribute('rel'); }
     } else {
