@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<script src="../../config.js?v=20261213a"></script>
+<script>
+(function(){
+  try { if (window.top !== window.self) window.top.location = window.self.location; } catch(e) {}
+  var c = window.STUDIO_CONFIG || { SITE_OPEN: true, ACCESS_CODE: '' };
+  if (!c.SITE_OPEN) {
+    document.addEventListener('DOMContentLoaded', function(){
+      document.body.innerHTML = '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#090d16;color:#ffe89e;font:700 18px/1.6 PingFang SC,sans-serif;text-align:center;padding:24px"><div>🔒 內測暫歇 · 敬請期待<div style="font-size:13px;color:#9aa7bf;margin-top:8px;font-weight:400">當前頁面已由管理員暫時關閉</div></div></div>';
+    });
+  } else if (c.ACCESS_CODE) {
+    var ok = false;
+    try { ok = sessionStorage.getItem('ck-beta-pass') === c.ACCESS_CODE; } catch(e) {}
+    if (!ok) { window.location.replace('../../'); }
+  }
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310182b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23d99b38' stroke='%23ffe07d' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23b5332a'/%3E%3C/svg%3E">
+<title data-cn="夜班开锣 3D · 人物、武器、流派与版本全图鉴" data-tw="夜班開鑼 3D · 人物、武器、流派與版本全圖鑑" data-en="Night Shift Gong 3D · Characters, Weapons, Perks &amp; Version Guide">夜班開鑼 3D · 人物、武器、流派與版本全圖鑑</title>
+<style>
+  :root {
+    --bg: #080c16;
+    --card: #121a2d;
+    --card2: #17223a;
+    --gold: #f5c451;
+    --gold-bright: #ffe799;
+    --cyan: #5ef2ff;
+    --crimson: #ff5a36;
+    --fog: #eef3fb;
+    --muted: rgba(238,243,251,.75);
+    --line: rgba(245,196,81,.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #17233f 0%, var(--bg) 55%);
+    color: var(--fog);
+    font-family: "Noto Sans TC", "Noto Sans SC", "PingFang SC", "Microsoft JhengHei", system-ui, sans-serif;
+    line-height: 1.72;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(8, 12, 22, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 900; font-size: 16px; color: var(--gold-bright); letter-spacing: .05em; }
+  .nav-links { display: flex; gap: 14px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; align-items: center; }
+  .nav-links a:hover { color: var(--gold); }
+  .right-tools { display: flex; align-items: center; gap: 10px; }
+  .lang { display: inline-flex; border: 1.5px solid var(--gold); border-radius: 999px; overflow: hidden; background: #05080f; }
+  .lang button { border: 0; background: transparent; color: #fff; padding: 4px 11px; font-size: 12.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
+  .lang button.on { background: var(--gold); color: #1d1304; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 18px; border-radius: 999px; font-weight: 900; font-size: 13.5px; cursor: pointer;
+    transition: transform .12s, filter .12s;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-play { background: linear-gradient(180deg, #ffe38a, #e5a324); color: #1f1303; box-shadow: 0 6px 20px rgba(245,196,81,.32); }
+  .btn-ghost { border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--fog); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; align-items: center;
+    padding: 26px; border-radius: 18px; background: linear-gradient(135deg, rgba(23,34,58,.92), rgba(12,18,32,.95));
+    border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  .kicker {
+    display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    background: rgba(94,242,255,.14); border: 1px solid rgba(94,242,255,.45); color: var(--cyan); margin-bottom: 10px;
+  }
+  .hero h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.18; color: var(--gold-bright); margin-bottom: 10px; }
+  .hero p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .hero-cover { border-radius: 14px; overflow: hidden; border: 1.5px solid rgba(245,196,81,.38); box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  section { margin-top: 44px; }
+  .sec-head { margin-bottom: 18px; border-left: 4px solid var(--gold); padding-left: 14px; }
+  .sec-head h2 { font-size: 23px; color: var(--gold-bright); }
+  .sec-head p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column; box-shadow: 0 10px 28px rgba(0,0,0,.35);
+  }
+  .card-art { background: #0c1324; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .card-body { padding: 15px 17px; flex: 1; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+    background: rgba(245,196,81,.15); color: var(--gold-bright); border: 1px solid rgba(245,196,81,.35); margin-bottom: 6px;
+  }
+  .tag.boss { background: rgba(255,90,54,.18); color: #ffb3a1; border-color: rgba(255,90,54,.48); }
+  .tag.cyan { background: rgba(94,242,255,.14); color: #9bf7ff; border-color: rgba(94,242,255,.4); }
+  .card h3 { font-size: 17.5px; color: #fff; margin-bottom: 6px; }
+  .card p { font-size: 13.5px; color: var(--muted); }
+
+  .perk-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 12px; }
+  .perk-item {
+    padding: 13px 15px; border-radius: 12px; background: var(--card2); border: 1px solid rgba(255,255,255,.1);
+  }
+  .perk-item strong { display: block; color: var(--gold-bright); font-size: 15px; margin-bottom: 4px; }
+  .perk-item span { font-size: 13px; color: var(--muted); }
+
+  .ctrl-box { padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .ctrl-box h3 { color: var(--cyan); font-size: 18px; margin-bottom: 10px; }
+  .ctrl-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: var(--fog); }
+  .kbd {
+    display: inline-block; padding: 1px 8px; border-radius: 6px; font-weight: 800; font-size: 12px;
+    background: rgba(94,242,255,.15); border: 1px solid rgba(94,242,255,.45); color: #9bf7ff; margin-right: 6px;
+  }
+
+  .ver-list { display: flex; flex-direction: column; gap: 12px; }
+  .ver-card {
+    padding: 15px 18px; border-radius: 12px; background: var(--card); border: 1px solid var(--line);
+    border-left: 4px solid var(--cyan);
+  }
+  .ver-card.latest { border-left-color: var(--gold); background: linear-gradient(90deg, rgba(245,196,81,.12), var(--card) 45%); }
+  .ver-card strong { color: var(--gold-bright); font-size: 16px; display: block; margin-bottom: 4px; }
+  .ver-card p { font-size: 13.8px; color: var(--muted); }
+
+  footer {
+    margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted);
+  }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding: 18px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" data-cn="🏮 夜班开锣 3D · V5.0" data-tw="🏮 夜班開鑼 3D · V5.0" data-en="🏮 Night Shift Gong 3D · V5.0">🏮 夜班開鑼 3D · V5.0</a>
+      <nav class="nav-links">
+        <a href="../../" data-cn="🏠 游戏总站" data-tw="🏠 遊戲總站" data-en="🏠 Studio Portal">🏠 遊戲總站</a>
+        <a href="#roster" data-cn="人物与首领" data-tw="人物與首領" data-en="Characters &amp; Boss">人物與首領</a>
+        <a href="#weapons" data-cn="武器与绝技" data-tw="武器與絕技" data-en="Weapons &amp; Ults">武器與絕技</a>
+        <a href="#perks" data-cn="7大强化流派" data-tw="7大強化流派" data-en="7 Perks &amp; Forge">7大強化流派</a>
+        <a href="#controls" data-cn="电脑&amp;手机操作" data-tw="電腦&amp;手機操作" data-en="PC &amp; Mobile">電腦&amp;手機操作</a>
+        <a href="#versions" data-cn="版本历程" data-tw="版本歷程" data-en="Version History">版本歷程</a>
+      </nav>
+      <div class="right-tools">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang-switch="zh-CN">简</button>
+          <button type="button" data-lang-switch="zh-TW">繁</button>
+          <button type="button" data-lang-switch="en">EN</button>
+        </div>
+        <a class="btn btn-play" href="../" data-cn="▶ 立即开玩" data-tw="▶ 立即開玩" data-en="▶ Play Now">▶ 立即開玩</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <span class="kicker" data-cn="V5.0 旗舰双端版 · 电脑键鼠 + 手机横屏直玩" data-tw="V5.0 旗艦雙端版 · 電腦鍵鼠 + 手機橫屏直玩" data-en="V5.0 FLAGSHIP · PC &amp; MOBILE LANDSCAPE">V5.0 旗艦雙端版 · 電腦鍵鼠 + 手機橫屏直玩</span>
+        <h1 data-cn="夜班开锣 3D：悬崖灯笼夜市全图鉴" data-tw="夜班開鑼 3D：懸崖燈籠夜市全圖鑑" data-en="Night Shift Gong 3D: Illustrated Official Guide">夜班開鑼 3D：懸崖燈籠夜市全圖鑑</h1>
+        <p data-cn="年三十夜，悬崖吊脚阁楼灯火通明、50 盏孔明灯冉冉升空！化身守夜打更人，手握百炼铁尺与震天铜锣，二段轻功跃屋顶、御风滑翔俯瞰灯海，叠满 7 大流派神技，弹反狂暴二阶段「机关金甲兽」！"
+           data-tw="年三十夜，懸崖吊腳閣樓燈火通明、50 盞孔明燈冉冉升空！化身守夜打更人，手握百煉鐵尺與震天銅鑼，二段輕功躍屋頂、御風滑翔俯瞰燈海，疊滿 7 大流派神技，彈反狂暴二階段「機關金甲獸」！"
+           data-en="On Lunar New Year's Eve, 50 sky lanterns rise over cliffside wooden pavilions! Step into the boots of the Night Watchman — wield your Iron Ruler and Bronze Gong, double-jump and glide across rooftops, stack 7 Roguelite perks, and parry the Phase-2 Mechanical Golden Beast!">年三十夜，懸崖吊腳閣樓燈火通明、50 盞孔明燈冉冉升空！化身守夜打更人，手握百煉鐵尺與震天銅鑼，二段輕功躍屋頂、御風滑翔俯瞰燈海，疊滿 7 大流派神技，彈反狂暴二階段「機關金甲獸」！</p>
+        <div class="cta-row">
+          <a class="btn btn-play" href="../" data-cn="▶ 进入夜班开锣 V5.0" data-tw="▶ 進入夜班開鑼 V5.0" data-en="▶ Enter Night Shift Gong V5.0">▶ 進入夜班開鑼 V5.0</a>
+          <a class="btn btn-ghost" href="#controls" data-cn="🖼️ 查看电脑 / 手机操作" data-tw="🖼️ 查看電腦 / 手機操作" data-en="🖼️ PC &amp; Mobile Controls">🖼️ 查看電腦 / 手機操作</a>
+          <a class="btn btn-ghost" href="../../" data-cn="🏠 返回游戏工坊总站" data-tw="🏠 返回遊戲工坊總站" data-en="🏠 Back to Studio Portal">🏠 返回遊戲工坊總站</a>
+        </div>
+      </div>
+      <div class="hero-cover">
+        <img src="../../assets/covers/yebankailuo.jpg?v=20261213a" alt="Night Shift Gong 3D">
+      </div>
+    </div>
+
+    <!-- 1. 人物與首領圖鑑 -->
+    <section id="roster">
+      <div class="sec-head">
+        <h2 data-cn="一、登场人物与首领图鉴" data-tw="一、登場人物與首領圖鑑" data-en="1. Characters &amp; Boss Roster">一、登場人物與首領圖鑑</h2>
+        <p data-cn="100% 原创东方国潮角色造型——从身轻如燕的守夜打更人，到压迫感拉满的狂暴机关金甲兽。"
+           data-tw="100% 原創東方國潮角色造型——從身輕如燕的守夜打更人，到壓迫感拉滿的狂暴機關金甲獸。"
+           data-en="100% original Guochao cast — from the agile Night Watchman to the towering Phase-2 Mechanical Golden Beast.">100% 原創東方國潮角色造型——從身輕如燕的守夜打更人，到壓迫感拉滿的狂暴機關金甲獸。</p>
+      </div>
+      <div class="grid-4">
+        <!-- 主角：守夜打更人 -->
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+              <defs><radialGradient id="g1" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="#f5c451" stop-opacity=".35"/><stop offset="100%" stop-color="#0c1324" stop-opacity="0"/></radialGradient></defs>
+              <rect width="320" height="185" fill="#0c1324"/><rect width="320" height="185" fill="url(#g1)"/>
+              <!-- 斗笠 + 披風打更人 + 金尺 + 銅鑼 -->
+              <polygon points="160,28 106,58 214,58" fill="#c9933b" stroke="#ffe799" stroke-width="2.2"/>
+              <circle cx="160" cy="68" r="15" fill="#f3d2b3"/>
+              <path d="M132,86 L188,86 L202,154 L118,154 Z" fill="#1d3557" stroke="#5ef2ff" stroke-width="1.6"/>
+              <rect x="145" y="86" width="30" height="68" fill="#274c77"/>
+              <rect x="142" y="114" width="36" height="8" fill="#f5c451"/>
+              <!-- 右手百煉鐵尺 -->
+              <rect x="206" y="54" width="9" height="82" rx="3" transform="rotate(18 206 95)" fill="#ffe082" stroke="#fff" stroke-width="1.2"/>
+              <!-- 左手震天銅鑼 -->
+              <circle cx="104" cy="112" r="23" fill="#d99b26" stroke="#ffe799" stroke-width="2.5"/>
+              <circle cx="104" cy="112" r="10" fill="#b5332a"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag cyan" data-cn="玩家主角" data-tw="玩家主角" data-en="Playable Hero">玩家主角</span>
+            <h3 data-cn="守夜打更人" data-tw="守夜打更人" data-en="The Night Watchman">守夜打更人</h3>
+            <p data-cn="头戴竹编斗笠、身披夜巡玄衣的夜市守护者。精通二段轻功与高空御风滑翔，右手挥舞百炼铁尺连击重劈，左手敲响铜锣震退群敌、弹反暗器。"
+               data-tw="頭戴竹編斗笠、身披夜巡玄衣的夜市守護者。精通二段輕功與高空御風滑翔，右手揮舞百煉鐵尺連擊重劈，左手敲響銅鑼震退群敵、彈反暗器。"
+               data-en="Clad in a bamboo hat and midnight cloak, the guardian of the lantern market masters double-jump parkour, wind gliding, Iron Ruler combos, and Gong projectile parries.">頭戴竹編斗笠、身披夜巡玄衣的夜市守護者。精通二段輕功與高空御風滑翔，右手揮舞百煉鐵尺連擊重劈，左手敲響銅鑼震退群敵、彈反暗器。</p>
+          </div>
+        </article>
+
+        <!-- 第一波：闖市刀客 & 舞獅助陣 -->
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+              <rect width="320" height="185" fill="#0c1324"/>
+              <circle cx="160" cy="95" r="70" fill="#ff5a36" opacity=".14"/>
+              <circle cx="160" cy="62" r="16" fill="#e5b899"/>
+              <path d="M138,52 L182,52 L176,42 L144,42 Z" fill="#9e2a2b"/>
+              <rect x="136" y="80" width="48" height="66" rx="8" fill="#3b1f2b" stroke="#ff7b5a" stroke-width="1.6"/>
+              <path d="M192,66 Q226,84 212,138" fill="none" stroke="#dbeafe" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag" data-cn="第一波主力" data-tw="第一波主力" data-en="Wave 1 Vanguard">第一波主力</span>
+            <h3 data-cn="闯市刀客 &amp; 暗器飞镖手" data-tw="闖市刀客 &amp; 暗器飛鏢手" data-en="Market Raiders &amp; Dart Throwers">闖市刀客 &amp; 暗器飛鏢手</h3>
+            <p data-cn="成群结队从石桥与阁楼涌入夜市的快刀手与远程暗器手。用铜锣（右键/E）不仅能瞬间震退贴身刀客，还能将飞来的暗器原路弹反！"
+               data-tw="成群結隊從石橋與閣樓湧入夜市的快刀手與遠程暗器手。用銅鑼（右鍵/E）不僅能瞬間震退貼身刀客，還能將飛來的暗器原路彈反！"
+               data-en="Fast melee blades and ranged dart throwers swarming bridges and alleys. Time your Bronze Gong (RMB/E) to blast raiders back and reflect incoming darts!">成群結隊從石橋與閣樓湧入夜市的快刀手與遠程暗器手。用銅鑼（右鍵/E）不僅能瞬間震退貼身刀客，還能將飛來的暗器原路彈反！</p>
+          </div>
+        </article>
+
+        <!-- 第二波：重甲鏢師 -->
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+              <rect width="320" height="185" fill="#0c1324"/>
+              <circle cx="160" cy="95" r="74" fill="#a855f7" opacity=".15"/>
+              <rect x="122" y="64" width="76" height="86" rx="12" fill="#2c2540" stroke="#c084fc" stroke-width="2.2"/>
+              <circle cx="160" cy="48" r="17" fill="#52466e" stroke="#e9d5ff" stroke-width="2"/>
+              <rect x="134" y="84" width="52" height="22" rx="4" fill="#7e22ce"/>
+              <circle cx="106" cy="108" r="18" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag" data-cn="第二波精英" data-tw="第二波精英" data-en="Wave 2 Heavy Elite">第二波精英</span>
+            <h3 data-cn="重甲镖师" data-tw="重甲鏢師" data-en="Armored Escort">重甲鏢師</h3>
+            <p data-cn="身披厚重铁甲的精英强敌，血厚防高、蓄力猛冲。善用「极限闪避（Shift）」触发必暴反击，或跃上高台发动「凌空重劈」破甲击溃！"
+               data-tw="身披厚重鐵甲的精英強敵，血厚防高、蓄力猛衝。善用「極限閃避（Shift）」觸發必暴反擊，或躍上高台發動「凌空重劈」破甲擊潰！"
+               data-en="Heavily armored elites with charging slams. Trigger Perfect Dodge (Shift) for guaranteed critical strikes or leap from rooftops for an armor-shattering Plunge Slam!">身披厚重鐵甲的精英強敵，血厚防高、蓄力猛衝。善用「極限閃避（Shift）」觸發必暴反擊，或躍上高台發動「凌空重劈」破甲擊潰！</p>
+          </div>
+        </article>
+
+        <!-- BOSS：機關金甲獸 -->
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+              <defs><radialGradient id="gb" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#ff5a36" stop-opacity=".42"/><stop offset="100%" stop-color="#0c1324" stop-opacity="0"/></radialGradient></defs>
+              <rect width="320" height="185" fill="#0c1324"/><rect width="320" height="185" fill="url(#gb)"/>
+              <!-- 巨型金甲機關獸 -->
+              <polygon points="112,48 94,22 130,38" fill="#ffd15c"/><polygon points="208,48 226,22 190,38" fill="#ffd15c"/>
+              <rect x="104" y="48" width="112" height="98" rx="18" fill="#5c3412" stroke="#ffd15c" stroke-width="3"/>
+              <circle cx="138" cy="78" r="9" fill="#ff3b2f"/><circle cx="182" cy="78" r="9" fill="#ff3b2f"/>
+              <circle cx="160" cy="114" r="18" fill="#ff5a36" stroke="#ffe799" stroke-width="2.5"/>
+              <circle cx="76" cy="105" r="15" fill="none" stroke="#ffd15c" stroke-width="4" stroke-dasharray="6 4"/>
+              <circle cx="244" cy="105" r="15" fill="none" stroke="#ffd15c" stroke-width="4" stroke-dasharray="6 4"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag boss" data-cn="终极首领 · 狂暴二阶段" data-tw="終極首領 · 狂暴二階段" data-en="Final Boss · Phase-2 Rage">終極首領 · 狂暴二階段</span>
+            <h3 data-cn="机关金甲兽" data-tw="機關金甲獸" data-en="Mechanical Golden Beast">機關金甲獸</h3>
+            <p data-cn="镇守最终波与无尽夜班的巨型黄铜机关巨兽！半血后开启「🔥 狂暴二阶段」连射高速齿轮弹幕——看准时机挥铁尺或敲铜锣即可上演帅炸全场的「金尺弹反」！"
+               data-tw="鎮守最終波與無盡夜班的巨型黃銅機關巨獸！半血後開啟「🔥 狂暴二階段」連射高速齒輪彈幕——看準時機揮鐵尺或敲銅鑼即可上演帥炸全場的「金尺彈反」！"
+               data-en="Colossal brass automaton boss! Below 50% HP it enters Phase-2 Rage, firing spinning gear barrages — swing your Iron Ruler or Bronze Gong on impact to parry gears right back!">鎮守最終波與無盡夜班的巨型黃銅機關巨獸！半血後開啟「🔥 狂暴二階段」連射高速齒輪彈幕——看準時機揮鐵尺或敲銅鑼即可上演帥炸全場的「金尺彈反」！</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. 武器與三大絕技 -->
+    <section id="weapons">
+      <div class="sec-head">
+        <h2 data-cn="二、双持法器与三大镇市绝技" data-tw="二、雙持法器與三大鎮市絕技" data-en="2. Signature Weapons &amp; 3 Ultimates">二、雙持法器與三大鎮市絕技</h2>
+        <p data-cn="普攻积攒「锣气」，气满即可释放三大高燃全屏绝技，打出 D → SSS「天工无双」最高连击评分！"
+           data-tw="普攻積攢「鑼氣」，氣滿即可釋放三大高燃全屏絕技，打出 D → SSS「天工無雙」最高連擊評分！"
+           data-en="Build Gong Qi through combat and parries, then unleash 3 screen-clearing Ultimates to climb from Rank D to SSS!">普攻積攢「鑼氣」，氣滿即可釋放三大高燃全屏絕技，打出 D → SSS「天工無雙」最高連擊評分！</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="card-body">
+          <span class="tag" data-cn="主武器 · 左键 / J" data-tw="主武器 · 左鍵 / J" data-en="Primary · LMB / J">主武器 · 左鍵 / J</span>
+          <h3 data-cn="🗡️ 百炼铁尺（含空中凌空重劈）" data-tw="🗡️ 百煉鐵尺（含空中凌空重劈）" data-en="🗡️ Tempered Iron Ruler &amp; Plunge Slam">🗡️ 百煉鐵尺（含空中凌空重劈）</h3>
+          <p data-cn="疾速三段连击，手感凌厉；跃至半空按下攻击可化作雷霆下砸「⚡ 凌空重劈」震飞大片敌人，并能精准弹反金甲兽的狂暴齿轮！"
+             data-tw="疾速三段連擊，手感凌厲；躍至半空按下攻擊可化作雷霆下砸「⚡ 凌空重劈」震飛大片敵人，並能精準彈反金甲獸的狂暴齒輪！"
+             data-en=" Crisp 3-hit melee combo; attack mid-air to crash down with an AOE Plunge Slam, or time your swing to parry Boss Phase-2 gear projectiles!">疾速三段連擊，手感凌厲；躍至半空按下攻擊可化作雷霆下砸「⚡ 凌空重劈」震飛大片敵人，並能精準彈反金甲獸的狂暴齒輪！</p>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <span class="tag" data-cn="副法器 · 右键短按 / E" data-tw="副法器 · 右鍵短按 / E" data-en="Secondary · Tap RMB / E">副法器 · 右鍵短按 / E</span>
+          <h3 data-cn="🔔 震天铜锣（范围震退 + 弹反）" data-tw="🔔 震天銅鑼（範圍震退 + 彈反）" data-en="🔔 Bronze Gong (Shockwave &amp; Reflect)">🔔 震天銅鑼（範圍震退 + 彈反）</h3>
+          <p data-cn="敲响金色音波瞬间震退四周包围的群敌，同时将飞行中的暗器与弹幕悉数反弹回去，被围困时的神级解围核心！"
+             data-tw="敲響金色音波瞬間震退四周包圍的群敵，同時將飛行中的暗器與彈幕悉數反彈回去，被圍困時的神級解圍核心！"
+             data-en="Unleashes a 360° golden shockwave that knocks back surrounding mobs and reflects incoming projectiles.">敲響金色音波瞬間震退四周包圍的群敵，同時將飛行中的暗器與彈幕悉數反彈回去，被圍困時的神級解圍核心！</p>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <span class="tag cyan" data-cn="三大绝技 · R / Q / F" data-tw="三大絕技 · R / Q / F" data-en="3 Ultimates · R / Q / F">三大絕技 · R / Q / F</span>
+          <h3 data-cn="⚡ 雷霆旋风 · 🔔 天锣镇市 · 🏮 万灯火雨" data-tw="⚡ 雷霆旋風 · 🔔 天鑼鎮市 · 🏮 萬燈火雨" data-en="⚡ Gale Cyclone · 🔔 Heaven Gong · 🏮 Sky Lantern Rain">⚡ 雷霆旋風 · 🔔 天鑼鎮市 · 🏮 萬燈火雨</h3>
+          <p data-cn="R（40气）化作雷霆旋风尺高速绞杀；Q（60气）天锣金波横扫全屏；F（80气）召唤漫天孔明火雨轰炸整座夜市！"
+             data-tw="R（40氣）化作雷霆旋風尺高速絞殺；Q（60氣）天鑼金波橫掃全屏；F（80氣）召喚漫天孔明火雨轟炸整座夜市！"
+             data-en="R (40 Qi): spinning lightning cyclone; Q (60 Qi): massive town-wide golden gong blast; F (80 Qi): carpet bombardment of blazing sky lanterns!">R（40氣）化作雷霆旋風尺高速絞殺；Q（60氣）天鑼金波橫掃全屏；F（80氣）召喚漫天孔明火雨轟炸整座夜市！</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 3. 7 大強化流派 + 天工鋪 -->
+    <section id="perks">
+      <div class="sec-head">
+        <h2 data-cn="三、7 大清波强化流派 &amp; 天工铺永久铸造" data-tw="三、7 大清波強化流派 &amp; 天工鋪永久鑄造" data-en="3. Seven Roguelite Perks &amp; TianGong Permanent Forge">三、7 大清波強化流派 &amp; 天工鋪永久鑄造</h2>
+        <p data-cn="每清完一波可三选一叠加神技（无尽夜班可无限叠层！），局内赚取的「金元宝」更可在主菜单【天工铺】永久强化属性。"
+           data-tw="每清完一波可三選一疊加神技（無盡夜班可無限疊層！），局內賺取的「金元寶」更可在主選單【天工鋪】永久強化屬性。"
+           data-en="Pick 1 of 3 stackable perks after every wave, and spend persistent Gold Ingots at the TianGong Forge for permanent upgrades!">每清完一波可三選一疊加神技（無盡夜班可無限疊層！），局內賺取的「金元寶」更可在主選單【天工鋪】永久強化屬性。</p>
+      </div>
+      <div class="perk-list">
+        <div class="perk-item"><strong data-cn="⚡ 雷鸣铁尺" data-tw="⚡ 雷鳴鐵尺" data-en="⚡ Thunder Ruler">⚡ 雷鳴鐵尺</strong><span data-cn="普攻命中触发连锁青雷，自动弹射附近 2 名敌人，清群怪神技。" data-tw="普攻命中觸發連鎖青雷，自動彈射附近 2 名敵人，清群怪神技。" data-en="Ruler hits arc cyan chain-lightning to 2 nearby enemies.">普攻命中觸發連鎖青雷，自動彈射附近 2 名敵人，清群怪神技。</span></div>
+        <div class="perk-item"><strong data-cn="🔔 震天巨锣" data-tw="🔔 震天巨鑼" data-en="🔔 Titan Gong">🔔 震天巨鑼</strong><span data-cn="铜锣范围 +38%、冷却 -25%，每次敲锣立即回复 12 点生命状态。" data-tw="銅鑼範圍 +38%、冷卻 -25%，每次敲鑼立即回復 12 點生命狀態。" data-en="Gong radius +38%, cooldown -25%, and heals 12 HP on every cast.">銅鑼範圍 +38%、冷卻 -25%，每次敲鑼立即回復 12 點生命狀態。</span></div>
+        <div class="perk-item"><strong data-cn="🪷 步生火莲" data-tw="🪷 步生火蓮" data-en="🪷 Fire Lotus Dash">🪷 步生火蓮</strong><span data-cn="每次闪避翻滚在原地留下一朵机关火莲，延迟引爆重创追兵。" data-tw="每次閃避翻滾在原地留下一朵機關火蓮，延遲引爆重創追兵。" data-en="Every dodge roll leaves behind an explosive mechanical Fire Lotus.">每次閃避翻滾在原地留下一朵機關火蓮，延遲引爆重創追兵。</span></div>
+        <div class="perk-item"><strong data-cn="🩸 越战越勇" data-tw="🩸 越戰越勇" data-en="🩸 Blood &amp; Gold">🩸 越戰越勇</strong><span data-cn="暴击率 +20%、暴伤大幅提升，每次击倒敌人回复 8 点状态。" data-tw="暴擊率 +20%、暴傷大幅提升，每次擊倒敵人回復 8 點狀態。" data-en="+20% Crit Rate, higher Crit Damage, and +8 HP restored per KO.">暴擊率 +20%、暴傷大幅提升，每次擊倒敵人回復 8 點狀態。</span></div>
+        <div class="perk-item"><strong data-cn="🌪️ 疾风连尺" data-tw="🌪️ 疾風連尺" data-en="🌪️ Gale Strikes">🌪️ 疾風連尺</strong><span data-cn="铁尺挥砍攻速 +24%，高连击下的伤害倍率大幅飙升。" data-tw="鐵尺揮砍攻速 +24%，高連擊下的傷害倍率大幅飆升。" data-en="+24% Iron Ruler attack speed and amplified combo damage scaling.">鐵尺揮砍攻速 +24%，高連擊下的傷害倍率大幅飆升。</span></div>
+        <div class="perk-item"><strong data-cn="✨ 天锣聚气" data-tw="✨ 天鑼聚氣" data-en="✨ Qi Resonance">✨ 天鑼聚氣</strong><span data-cn="锣气获取速度 +55%，三大绝技（R/Q/F）总伤害 +40%。" data-tw="鑼氣獲取速度 +55%，三大絕技（R/Q/F）總傷害 +40%。" data-en="+55% Qi generation and +40% damage on all three Ultimates.">鑼氣獲取速度 +55%，三大絕技（R/Q/F）總傷害 +40%。</span></div>
+        <div class="perk-item"><strong data-cn="🛡️ 金甲护身" data-tw="🛡️ 金甲護身" data-en="🛡️ Golden Mail">🛡️ 金甲護身</strong><span data-cn="生命上限 +35 并立刻回血 35，受到一切伤害降低 20%。" data-tw="生命上限 +35 並立刻回血 35，受到一切傷害降低 20%。" data-en="+35 Max HP (instant +35 heal) and -20% incoming damage.">生命上限 +35 並立刻回血 35，受到一切傷害降低 20%。</span></div>
+        <div class="perk-item"><strong data-cn="🏮 天工铺（4项永久成长）" data-tw="🏮 天工鋪（4項永久成長）" data-en="🏮 TianGong Forge (Permanent)">🏮 天工鋪（4項永久成長）</strong><span data-cn="百炼铁尺（伤+12%）· 护身金甲（血+20）· 聚气铜锣（开局气+15）· 踏雪轻功（速+7%）。" data-tw="百煉鐵尺（傷+12%）· 護身金甲（血+20）· 聚氣銅鑼（開局氣+15）· 踏雪輕功（速+7%）。" data-en="Permanent upgrades: +12% ATK, +20 Max HP, +15 Starting Qi, +7% Move Speed.">百煉鐵尺（傷+12%）· 護身金甲（血+20）· 聚氣銅鑼（開局氣+15）· 踏雪輕功（速+7%）。</span></div>
+      </div>
+    </section>
+
+    <!-- 4. 立體機關與彩蛋 -->
+    <section id="arena">
+      <div class="sec-head">
+        <h2 data-cn="四、悬崖灯笼夜市：立体机关与隐藏彩蛋" data-tw="四、懸崖燈籠夜市：立體機關與隱藏彩蛋" data-en="4. Cliffside Lantern Market: Mechanisms &amp; Secrets">四、懸崖燈籠夜市：立體機關與隱藏彩蛋</h2>
+        <p data-cn="善用立体高低差与街市互动机关，以巧破千军！" data-tw="善用立體高低差與街市互動機關，以巧破千軍！" data-en="Master verticality, fast-travel shrines, and interactive street contraptions!">善用立體高低差與街市互動機關，以巧破千軍！</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="card-body">
+          <span class="tag cyan" data-cn="立体跑酷" data-tw="立體跑酷" data-en="Vertical Parkour">立體跑酷</span>
+          <h3 data-cn="⚙️ 齿轮升降台 · 凌空弹跳阵 · 御风滑翔" data-tw="⚙️ 齒輪升降台 · 凌空彈跳陣 · 御風滑翔" data-en="⚙️ Gear Lifts, Launch Pads &amp; Wind Gliding">⚙️ 齒輪升降台 · 凌空彈跳陣 · 御風滑翔</h3>
+          <p data-cn="搭乘双黄铜齿轮升降台或踩上 4 处青光弹跳阵直飞三层阁楼屋顶；高空长按跳跃键即可展开御风滑翔，俯瞰 50 盏孔明灯海并锁定敌群下砸！"
+             data-tw="搭乘雙黃銅齒輪升降台或踩上 4 處青光彈跳陣直飛三層閣樓屋頂；高空長按跳躍鍵即可展開御風滑翔，俯瞰 50 盞孔明燈海並鎖定敵群下砸！"
+             data-en="Ride dual brass gear elevators or 4 cyan launch pads up to 3-story rooftops, then hold Jump to glide over 50 glowing sky lanterns!">搭乘雙黃銅齒輪升降台或踩上 4 處青光彈跳陣直飛三層閣樓屋頂；高空長按跳躍鍵即可展開御風滑翔，俯瞰 50 盞孔明燈海並鎖定敵群下砸！</p>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <span class="tag" data-cn="街市互动" data-tw="街市互動" data-en="Interactive Props">街市互動</span>
+          <h3 data-cn="🧨 烟花连爆 · 🥁 震城巨鼓 · 🗺️ 5锚点传送" data-tw="🧨 煙花連爆 · 🥁 震城巨鼓 · 🗺️ 5錨點傳送" data-en="🧨 Fireworks, War Drums &amp; 5 Fast-Travel Pillars">🧨 煙花連爆 · 🥁 震城巨鼓 · 🗺️ 5錨點傳送</h3>
+          <p data-cn="击打街边烟花筒可轰飞群敌、敲击巨鼓可全城震晕敌军、开启机关宝箱获满气疾风；按 Tab 或点右上雷达可在东南西北中 5 座传送碑间瞬间传送！"
+             data-tw="擊打街邊煙花筒可轟飛群敵、敲擊巨鼓可全城震暈敵軍、開啟機關寶箱獲滿氣疾風；按 Tab 或點右上雷達可在東南西北中 5 座傳送碑間瞬間傳送！"
+             data-en="Ignite firework crates to launch foes, strike giant war drums for a town-wide stun, or tap the radar (Tab) to warp across 5 fast-travel pillars!">擊打街邊煙花筒可轟飛群敵、敲擊巨鼓可全城震暈敵軍、開啟機關寶箱獲滿氣疾風；按 Tab 或點右上雷達可在東南西北中 5 座傳送碑間瞬間傳送！</p>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <span class="tag boss" data-cn="两大隐藏彩蛋" data-tw="兩大隱藏彩蛋" data-en="2 Hidden Easter Eggs">兩大隱藏彩蛋</span>
+          <h3 data-cn="🎆 双鼓齐鸣 &amp; 🗿 初代打更人秘碑" data-tw="🎆 雙鼓齊鳴 &amp; 🗿 初代打更人秘碑" data-en="🎆 Twin Drums &amp; 🗿 Ancient Watchman Stele">🎆 雙鼓齊鳴 &amp; 🗿 初代打更人秘碑</h3>
+          <p data-cn="短时间内连续敲响东西两座巨鼓可触发满城烟花秀（元宝+80）；探索高崖隐秘角落寻获「初代打更人秘碑」可直接回满血气并获赠 100 金元宝！"
+             data-tw="短時間內連續敲響東西兩座巨鼓可觸發滿城煙花秀（元寶+80）；探索高崖隱秘角落尋獲「初代打更人秘碑」可直接回滿血氣並獲贈 100 金元寶！"
+             data-en="Strike both East and West drums rapidly for a city-wide fireworks jackpot (+80 Gold), or find the hidden cliffside Watchman Stele for full HP/Qi and +100 Gold!">短時間內連續敲響東西兩座巨鼓可觸發滿城煙花秀（元寶+80）；探索高崖隱秘角落尋獲「初代打更人秘碑」可直接回滿血氣並獲贈 100 金元寶！</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 5. 電腦與手機雙端操作 -->
+    <section id="controls">
+      <div class="sec-head">
+        <h2 data-cn="五、电脑键鼠 &amp; 手机触屏双端操作说明" data-tw="五、電腦鍵鼠 &amp; 手機觸屏雙端操作說明" data-en="5. PC Keyboard/Mouse &amp; Mobile Touch Controls">五、電腦鍵鼠 &amp; 手機觸屏雙端操作說明</h2>
+        <p data-cn="游戏内顶部与暂停菜单支持一键切换「💻 电脑版 / 📱 手机版」及内置高清矢量操作图解。"
+           data-tw="遊戲內頂部與暫停選單支援一鍵切換「💻 電腦版 / 📱 手機版」及內建高清矢量操作圖解。"
+           data-en="Switch between Desktop and Mobile UI anytime in-game with 1 tap, complete with built-in SVG visual diagrams.">遊戲內頂部與暫停選單支援一鍵切換「💻 電腦版 / 📱 手機版」及內建高清矢量操作圖解。</p>
+      </div>
+      <div class="grid-2">
+        <div class="ctrl-box">
+          <h3 data-cn="💻 电脑键鼠操作" data-tw="💻 電腦鍵鼠操作" data-en="💻 PC Keyboard &amp; Mouse">💻 電腦鍵鼠操作</h3>
+          <ul class="ctrl-list">
+            <li><span class="kbd">W A S D / ↑↓←→</span><span data-cn="360° 自由移动走位" data-tw="360° 自由移動走位" data-en="360° Movement">360° 自由移動走位</span></li>
+            <li><span class="kbd">左键 / J</span><span data-cn="铁尺三连击（空中按下 = 凌空重劈 / 弹反齿轮）" data-tw="鐵尺三連擊（空中按下 = 凌空重劈 / 彈反齒輪）" data-en="Iron Ruler Combo (Mid-air = Plunge Slam / Gear Parry)">鐵尺三連擊（空中按下 = 凌空重劈 / 彈反齒輪）</span></li>
+            <li><span class="kbd">右键短按 / E</span><span data-cn="敲响铜锣（震退周围群敌 + 弹反暗器）" data-tw="敲響銅鑼（震退周圍群敵 + 彈反暗器）" data-en="Bronze Gong Shockwave &amp; Projectile Reflect">敲響銅鑼（震退周圍群敵 + 彈反暗器）</span></li>
+            <li><span class="kbd">右键按住拖动 / 滚轮</span><span data-cn="自由旋转 360° 镜头 / 拉近拉远；按 C 一键回正视角" data-tw="自由旋轉 360° 鏡頭 / 拉近拉遠；按 C 一鍵回正視角" data-en="360° Camera Orbit / Wheel Zoom; press C to Center View">自由旋轉 360° 鏡頭 / 拉近拉遠；按 C 一鍵回正視角</span></li>
+            <li><span class="kbd">Space 空格</span><span data-cn="轻功二段跳（高空长按 = 御风滑翔）" data-tw="輕功二段跳（高空長按 = 御風滑翔）" data-en="Double Jump (Hold in mid-air = Wind Glide)">輕功二段跳（高空長按 = 御風滑翔）</span></li>
+            <li><span class="kbd">Shift / K</span><span data-cn="极限闪避翻滚（触发下击必暴）" data-tw="極限閃避翻滾（觸發下擊必暴）" data-en="Dodge Roll (Perfect Dodge guarantees next Crit)">極限閃避翻滾（觸發下擊必暴）</span></li>
+            <li><span class="kbd">R / Q / F</span><span data-cn="三大绝技：雷霆旋风(40气) · 天锣镇市(60气) · 万灯火雨(80气)" data-tw="三大絕技：雷霆旋風(40氣) · 天鑼鎮市(60氣) · 萬燈火雨(80氣)" data-en="Ultimates: Cyclone (40) · Heaven Gong (60) · Lantern Rain (80)">三大絕技：雷霆旋風(40氣) · 天鑼鎮市(60氣) · 萬燈火雨(80氣)</span></li>
+            <li><span class="kbd">Tab / V / P</span><span data-cn="Tab 全城传送地图 · V 切换三种机位 · P/Esc 暂停" data-tw="Tab 全城傳送地圖 · V 切換三種機位 · P/Esc 暫停" data-en="Tab Fast-Travel Map · V Camera Preset · P/Esc Pause">Tab 全城傳送地圖 · V 切換三種機位 · P/Esc 暫停</span></li>
+          </ul>
+        </div>
+        <div class="ctrl-box">
+          <h3 data-cn="📱 手机横屏触控操作" data-tw="📱 手機橫屏觸控操作" data-en="📱 Mobile Landscape Touch">📱 手機橫屏觸控操作</h3>
+          <ul class="ctrl-list">
+            <li><span class="kbd">👆 左半屏任意滑动</span><span data-cn="无遮挡隐形跟手摇杆 + 淡青指尖光圈（松手即消）" data-tw="無遮擋隱形跟手搖桿 + 淡青指尖光圈（鬆手即消）" data-en="Invisible follow-thumb stick with cyan fingertip glow">無遮擋隱形跟手搖桿 + 淡青指尖光圈（鬆手即消）</span></li>
+            <li><span class="kbd">👉 右半屏单指滑动</span><span data-cn="360° 丝滑旋转镜头视角（防误触不会乱挥铁尺）" data-tw="360° 絲滑旋轉鏡頭視角（防誤觸不會亂揮鐵尺）" data-en="360° smooth camera orbit (anti-misclick protected)">360° 絲滑旋轉鏡頭視角（防誤觸不會亂揮鐵尺）</span></li>
+            <li><span class="kbd">✌️ 右半屏双指捏合</span><span data-cn="无级拉近 / 拉远镜头距离" data-tw="無級拉近 / 拉遠鏡頭距離" data-en="Two-finger pinch to zoom camera in/out">無級拉近 / 拉遠鏡頭距離</span></li>
+            <li><span class="kbd">👆👆 双击右屏空白</span><span data-cn="一键水平回正视角" data-tw="一鍵水平回正視角" data-en="Double-tap blank right half to center camera">一鍵水平回正視角</span></li>
+            <li><span class="kbd">⭕ 右下金色核心大键</span><span data-cn="【铁尺】连击 / 空中凌空重劈" data-tw="【鐵尺】連擊 / 空中凌空重劈" data-en="Core Gold Button: Iron Ruler Combo &amp; Plunge Slam">【鐵尺】連擊 / 空中凌空重劈</span></li>
+            <li><span class="kbd">⭕ 内圈 3 常用圆键</span><span data-cn="【铜锣】震退弹反 · 【闪避】翻滚 · 【轻功跳】（长按滑翔）" data-tw="【銅鑼】震退彈反 · 【閃避】翻滾 · 【輕功跳】（長按滑翔）" data-en="Inner Arc: Bronze Gong · Dodge Roll · Jump / Hold Glide">【銅鑼】震退彈反 · 【閃避】翻滾 · 【輕功跳】（長按滑翔）</span></li>
+            <li><span class="kbd">⭕ 外圈 3 绝技圆球</span><span data-cn="【旋风】【天锣】【火雨】锣气蓄满高亮发光即点即放" data-tw="【旋風】【天鑼】【火雨】鑼氣蓄滿高亮發光即點即放" data-en="Outer Arc: 3 Ultimate orbs glow gold when Qi is ready">【旋風】【天鑼】【火雨】鑼氣蓄滿高亮發光即點即放</span></li>
+            <li><span class="kbd">🗺️ 右上小地图雷达</span><span data-cn="点一下立刻展开全城地图，一键传送五大高台与石桥" data-tw="點一下立刻展開全城地圖，一鍵傳送五大高台與石橋" data-en="Tap top-right radar to fast-travel across 5 market zones">點一下立刻展開全城地圖，一鍵傳送五大高台與石橋</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 版本升級歷程 -->
+    <section id="versions">
+      <div class="sec-head">
+        <h2 data-cn="六、版本升级历程（V2.1 → V5.0 完整开发档案）" data-tw="六、版本升級歷程（V2.1 → V5.0 完整開發檔案）" data-en="6. Complete Version Evolution (V2.1 → V5.0)">六、版本升級歷程（V2.1 → V5.0 完整開發檔案）</h2>
+        <p data-cn="记录《夜班开锣》从初代动作原型一步步打磨至旗舰悬崖灯笼夜市的全部升级节点。"
+           data-tw="記錄《夜班開鑼》從初代動作原型一步步打磨至旗艦懸崖燈籠夜市的全部升級節點。"
+           data-en="Every milestone from the earliest action prototype to the V5.0 Cliffside Lantern Market flagship.">記錄《夜班開鑼》從初代動作原型一步步打磨至旗艦懸崖燈籠夜市的全部升級節點。</p>
+      </div>
+      <div class="ver-list">
+        <div class="ver-card latest">
+          <strong data-cn="V5.0（最新旗舰版 · 悬崖灯笼夜市 &amp; 独立图文全图鉴）" data-tw="V5.0（最新旗艦版 · 懸崖燈籠夜市 &amp; 獨立圖文全圖鑑）" data-en="V5.0 (Latest Flagship · Cliffside Lantern Market &amp; Illustrated Guide)">V5.0（最新旗艦版 · 懸崖燈籠夜市 &amp; 獨立圖文全圖鑑）</strong>
+          <p data-cn="全面重构旗舰立体战场【悬崖灯笼夜市】：层叠吊脚阁楼、湿润反光青石桥、50 盏动态升空孔明灯海、体积月光束与双黄铜齿轮升降台；完成 WebGL 轻量三点光与全浏览器通用降级优化，并补齐简/繁/英三语独立图文介绍页。"
+             data-tw="全面重構旗艦立體戰場【懸崖燈籠夜市】：層疊吊腳閣樓、濕潤反光青石橋、50 盞動態升空孔明燈海、體積月光束與雙黃銅齒輪升降台；完成 WebGL 輕量三點光與全瀏覽器通用降級優化，並補齊簡/繁/英三語獨立圖文介紹頁。"
+             data-en="Rebuilt flagship 3D arena [Cliffside Lantern Market] with layered wooden pavilions, wet reflective stone bridges, 50 rising sky lanterns, volumetric moonbeams, dual brass gear lifts, lightweight WebGL optimization, and this 3-language Illustrated Guide.">全面重構旗艦立體戰場【懸崖燈籠夜市】：層疊吊腳閣樓、濕潤反光青石橋、50 盞動態升空孔明燈海、體積月光束與雙黃銅齒輪升降台；完成 WebGL 輕量三點光與全瀏覽器通用降級優化，並補齊簡/繁/英三語獨立圖文介紹頁。</p>
+        </div>
+        <div class="ver-card">
+          <strong data-cn="V4.5（手机真机触控精修版）" data-tw="V4.5（手機真機觸控精修版）" data-en="V4.5 (Mobile Touch Precision Polish)">V4.5（手機真機觸控精修版）</strong>
+          <p data-cn="新增手机右半屏双指捏合缩放镜头、暂停菜单三档镜距调节、双击右屏水平回正、左屏淡青指尖光圈与右屏防误挥铁尺保护。"
+             data-tw="新增手機右半屏雙指捏合縮放鏡頭、暫停選單三檔鏡距調節、雙擊右屏水平回正、左屏淡青指尖光圈與右屏防誤揮鐵尺保護。"
+             data-en="Added mobile two-finger pinch zoom, 3 camera distance presets, double-tap right screen aim reset, left fingertip cyan glow, and anti-misclick camera swiping.">新增手機右半屏雙指捏合縮放鏡頭、暫停選單三檔鏡距調節、雙擊右屏水平回正、左屏淡青指尖光圈與右屏防誤揮鐵尺保護。</p>
+        </div>
+        <div class="ver-card">
+          <strong data-cn="V4.3 – V4.4（双端严格隔离 &amp; 高清 SVG 图解版）" data-tw="V4.3 – V4.4（雙端嚴格隔離 &amp; 高清 SVG 圖解版）" data-en="V4.3 – V4.4 (Dual-UI Isolation &amp; Visual SVG Diagrams)">V4.3 – V4.4（雙端嚴格隔離 &amp; 高清 SVG 圖解版）</strong>
+          <p data-cn="建立电脑版与手机版严格隔离布局与一键切换开关，内置电脑键鼠与手机横屏高清矢量操作图解，加入 360° 自然转身、C 键回正与五重地形防穿模保护。"
+             data-tw="建立電腦版與手機版嚴格隔離布局與一鍵切換開關，內建電腦鍵鼠與手機橫屏高清矢量操作圖解，加入 360° 自然轉身、C 鍵回正與五重地形防穿模保護。"
+             data-en="Strict Desktop/Mobile UI isolation with 1-click toggle, built-in PC &amp; Mobile SVG control diagrams, natural 360° character turning, C-key camera reset, and 5-layer collision protection.">建立電腦版與手機版嚴格隔離布局與一鍵切換開關，內建電腦鍵鼠與手機橫屏高清矢量操作圖解，加入 360° 自然轉身、C 鍵回正與五重地形防穿模保護。</p>
+        </div>
+        <div class="ver-card">
+          <strong data-cn="V4.0 – V4.2（狂暴金甲兽 &amp; 扇形圆键版）" data-tw="V4.0 – V4.2（狂暴金甲獸 &amp; 扇形圓鍵版）" data-en="V4.0 – V4.2 (Phase-2 Boss Rage &amp; Thumb-Arc UI)">V4.0 – V4.2（狂暴金甲獸 &amp; 扇形圓鍵版）</strong>
+          <p data-cn="精雕国潮角色与程序化贴图，加入机关金甲兽二阶段狂暴齿轮弹幕与铁尺弹反机制，确立右下角黄金比例大拇指扇形圆键布局。"
+             data-tw="精雕國潮角色與程序化貼圖，加入機關金甲獸二階段狂暴齒輪彈幕與鐵尺彈反機制，確立右下角黃金比例大拇指扇形圓鍵布局。"
+             data-en="Sculpted Guochao character models &amp; procedural textures, Boss Phase-2 gear barrage parry mechanic, and golden-ratio mobile thumb-arc buttons.">精雕國潮角色與程序化貼圖，加入機關金甲獸二階段狂暴齒輪彈幕與鐵尺彈反機制，確立右下角黃金比例大拇指扇形圓鍵布局。</p>
+        </div>
+        <div class="ver-card">
+          <strong data-cn="V2.1 – V3.0（初代动作原型 → 开放立体夜市）" data-tw="V2.1 – V3.0（初代動作原型 → 開放立體夜市）" data-en="V2.1 – V3.0 (Core Prototype → Open Vertical Market)">V2.1 – V3.0（初代動作原型 → 開放立體夜市）</strong>
+          <p data-cn="完成铁尺+铜锣核心打击手感原型，逐步扩展三大绝技、7 大清波流派、天工铺永久成长、D→SSS 连击评分、二段跳凌空重劈与 5 锚点传送系统。"
+             data-tw="完成鐵尺+銅鑼核心打擊手感原型，逐步擴展三大絕技、7 大清波流派、天工鋪永久成長、D→SSS 連擊評分、二段跳凌空重劈與 5 錨點傳送系統。"
+             data-en="Built core Iron Ruler &amp; Bronze Gong combat prototype, expanding into 3 Ultimates, 7 Roguelite Perks, TianGong Forge, D→SSS style ranking, double-jump plunge slams, and 5-pillar fast travel.">完成鐵尺+銅鑼核心打擊手感原型，逐步擴展三大絕技、7 大清波流派、天工鋪永久成長、D→SSS 連擊評分、二段跳凌空重劈與 5 錨點傳送系統。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span data-cn="© 2026 CANNIKIN STUDIOS · 大番薯 aBcDIQ180 · 夜班开锣 3D V5.0（100% 原创 · 零数据追踪）"
+            data-tw="© 2026 CANNIKIN STUDIOS · 大番薯 aBcDIQ180 · 夜班開鑼 3D V5.0（100% 原創 · 零數據追蹤）"
+            data-en="© 2026 CANNIKIN STUDIOS · Dabanshu aBcDIQ180 · Night Shift Gong 3D V5.0 (100% Original · Zero Tracking)">© 2026 CANNIKIN STUDIOS · 大番薯 aBcDIQ180 · 夜班開鑼 3D V5.0（100% 原創 · 零數據追蹤）</span>
+      <div class="cta-row">
+        <a class="btn btn-play" href="../" data-cn="▶ 开始游玩夜班开锣" data-tw="▶ 開始遊玩夜班開鑼" data-en="▶ Play Night Shift Gong">▶ 開始遊玩夜班開鑼</a>
+        <a class="btn btn-ghost" href="../../" data-cn="🏠 返回游戏总站" data-tw="🏠 返回遊戲總站" data-en="🏠 Studio Portal">🏠 返回遊戲總站</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var KEY = 'ck-guide-lang';
+    function norm(v) {
+      if (v === 'en') return 'en';
+      if (v === 'zh-CN' || v === 'cn' || v === 'zh') return 'zh-CN';
+      return 'zh-TW';
+    }
+    function initLang() {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q) return norm(q);
+        var s = localStorage.getItem(KEY) || localStorage.getItem('dabanshu-lang') || localStorage.getItem('ck-studio-lang');
+        if (s) return norm(s);
+      } catch (e) {}
+      return 'zh-TW';
+    }
+    function apply(lang) {
+      var l = norm(lang);
+      document.documentElement.lang = l === 'en' ? 'en' : (l === 'zh-CN' ? 'zh-Hans' : 'zh-Hant');
+      var attr = l === 'en' ? 'data-en' : (l === 'zh-CN' ? 'data-cn' : 'data-tw');
+      var nodes = document.querySelectorAll('[data-tw]');
+      for (var i = 0; i < nodes.length; i++) {
+        var val = nodes[i].getAttribute(attr);
+        if (val != null) nodes[i].textContent = val;
+      }
+      var t = document.querySelector('title[data-tw]');
+      if (t && t.getAttribute(attr)) document.title = t.getAttribute(attr);
+      var btns = document.querySelectorAll('[data-lang-switch]');
+      for (var j = 0; j < btns.length; j++) {
+        var on = norm(btns[j].getAttribute('data-lang-switch')) === l;
+        btns[j].classList.toggle('on', on);
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-lang-switch]') : null;
+      if (!b) return;
+      var l = norm(b.getAttribute('data-lang-switch'));
+      try { localStorage.setItem(KEY, l); } catch (e2) {}
+      apply(l);
+    });
+    apply(initLang());
+  })();
+  </script>
+</body>
+</html>

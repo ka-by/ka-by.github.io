@@ -10,9 +10,10 @@ window.STUDIO_GAMES = [
     version: "v5.0",
     devices: ["pc", "mobile"],
     playUrl: "./yebankailuo/",
+    guideUrl: "./yebankailuo/guide/",
     themeColor: "#f5c451",
     coverTheme: "lantern",
-    coverImg: "./assets/covers/yebankailuo.jpg?v=20261211d",
+    coverImg: "./assets/covers/yebankailuo.jpg?v=20261213a",
     title: {
       zh: "夜班开锣 3D",
       en: "Night Shift Gong 3D"
@@ -48,7 +49,7 @@ window.STUDIO_GAMES = [
       en: "PC: WASD Move · LMB/J Ruler · RMB/E Gong Parry · Space Jump/Glide · Shift Dash · R/Q/F Ults · RMB Drag Orbit · C Reset | Mobile: Left slide walk · Right swipe orbit · Pinch zoom · Double-tap right reset"
     },
     changelog: [
-      { ver: "v5.0", zh: "旗舰单图重构【悬崖灯笼夜市】（层叠阁楼/湿石板/50 盏孔明灯/体积月光束/双齿轮升降台）+ WebGL 轻量 3 点光优化 + 全浏览器通用降级自检", en: "Flagship rebuild [Cliffside Lantern Market] (layered pavilions, wet flagstones, 50 sky lanterns, god rays) + WebGL optimization & universal browser fallback" },
+      { ver: "v5.0", zh: "旗舰单图重构【悬崖灯笼夜市】（层叠阁楼/湿石板/50 盏孔明灯/体积月光束/双齿轮升降台）+ 独立图文玩法与角色图鉴页上线", en: "Flagship rebuild [Cliffside Lantern Market] (layered pavilions, wet flagstones, 50 sky lanterns, god rays) + dedicated Illustrated Guide page" },
       { ver: "v4.5", zh: "手机双指捏合缩放镜头、暂停菜单镜距三档、双击右屏回正、左屏指尖光圈、右屏防误挥铁尺", en: "Mobile two-finger pinch zoom, pause zoom presets, double-tap right reset, touch glow & anti-misclick" },
       { ver: "v4.3–v4.4", zh: "双端严格隔离布局、高清 SVG 操作图解、自然 360° 走路转身、C 键回正视角与五重防穿模", en: "Dual-platform layout isolation, SVG visual controls guide, natural walk facing, C reset cam & 5-layer anti-clipping" },
       { ver: "v4.0–v4.2", zh: "精雕角色、国潮程序化贴图、BOSS 二阶段狂暴弹幕、手机扇形圆键与真机录屏深度排错", en: "Sculpted characters, procedural Guochao textures, Boss Phase-2 rage, mobile thumb-arc controls & real-device polish" },
@@ -58,48 +59,54 @@ window.STUDIO_GAMES = [
   {
     id: "dabanshu",
     featured: true,
-    category: "puzzle",
+    category: "action",
     status: "live",
-    version: "v1.0",
-    devices: ["pc"],
-    playUrl: "https://ka-by.github.io/dabanshu/",
+    version: "v5.0",
+    devices: ["pc", "mobile"],
+    playUrl: "https://ka-by.github.io/dabanshu/play.html",
+    guideUrl: "https://ka-by.github.io/dabanshu/guide/",
     themeColor: "#38bdf8",
     coverTheme: "book",
-    coverImg: "./assets/covers/dabanshu.jpg?v=20261211b",
+    coverImg: "./assets/covers/dabanshu.jpg?v=20261213a",
     title: {
-      zh: "大番薯 · Dabanshu",
-      en: "Dabanshu"
+      zh: "大番薯 · 方块突击 RBMK-1000",
+      en: "Dabanshu · Block Strike RBMK-1000"
     },
     subtitle: {
-      zh: "创意轻策略网页游戏 · 电脑版",
-      en: "Creative Web Game · Desktop Edition"
+      zh: "10v10 战术对战 · 1打100 宠物抱枪助战",
+      en: "10v10 Voxel FPS · 1v100 Armed-Pet Challenge"
     },
     genreLabel: {
-      zh: "益智休闲 · 网页直玩",
-      en: "Casual · Web Direct Play"
+      zh: "3D 方块射击 · 双端三语",
+      en: "3D Voxel FPS · PC & Mobile"
     },
     hook: {
-      zh: "工作室早期原创网页作品，打开浏览器即刻上手！当前已支持电脑端完整体验，手机触屏适配版已列入后续升级计划。",
-      en: "Original studio web release — instant browser play! Full desktop experience live now, with mobile touch adaptation planned next."
+      zh: "🎯 V5.0 双端三语正式版重磅上线！电脑键鼠与手机触屏都能畅玩——体验 10v10 爆破歼灭、15 级军备竞赛，以及超解压「快乐模式 1 打 100」（身后宠物抱迷你枪自动扫射 + 举霓虹标语牌）！",
+      en: "🎯 V5.0 Cross-Platform Edition is LIVE! Play seamlessly on PC or Mobile touch — jump into 10v10 Defuse/Elimination, 15-tier Gun Game, or chaotic 1-vs-100 Mode where your pet wields a mini-gun & neon signboards!"
     },
     highlights: {
       zh: [
-        "纯网页免安装，打开即玩",
-        "工作室早期原创作品，持续维护中",
-        "后续计划升级电脑 + 手机双端自适应触控版"
+        "5 大玩法模式：10v10 歼灭、40 秒拆弹、15 级军备竞赛、快乐模式 1 打 100、逛街地图导览",
+        "4 款战斗萌宠（鹦鹉/小猫/小狗/小鸡）：快乐模式自动抱迷你枪助战 + 举搞笑霓虹标语牌，按 V / 双指捏合切背后视角随时欣赏",
+        "电脑键鼠 + 手机横屏双端精修：左屏无遮挡隐形跟手光圈摇杆 + 右下 7 颗黄金扇形圆键（按住开火同时拖动压枪）+ 内置双端高清 SVG 图解",
+        "菜单与游戏内 100% 打通「简 / 繁 / EN」三语即时切换，含 21 款程序化武器、广播与对讲机互动"
       ],
       en: [
-        "Zero-install instant browser play",
-        "Original studio release under active curation",
-        "Mobile touch adaptation scheduled in upcoming updates"
+        "5 Game Modes: 10v10 Elimination, 40s Bomb Defuse, 15-Tier Gun Game, 1-vs-100 Challenge & Map Tour",
+        "4 Armed Pets (Parrot, Cat, Dog, Chicken) wielding mini-guns & neon signboards in 1v100 — press V or pinch to watch in 3rd-person",
+        "Dedicated PC & Mobile Touch UI: invisible follow-thumb cyan glow stick + 7-button thumb-arc (hold & drag Fire to control recoil) + dual-tab SVG guide",
+        "Full live Simplified / Traditional / English switching across menus, HUD, buy menu, PA broadcasts & 3D pet signs"
       ]
     },
     controls: {
-      zh: "当前推荐在电脑浏览器中使用键盘与鼠标游玩（手机触屏版筹备中）。",
-      en: "Best played on desktop browser with keyboard & mouse (mobile version coming soon)."
+      zh: "电脑：WASD 移动 · 左键开火 · 右键短按开镜/拖动转视角 · R 换弹 · 1-4/滚轮切枪 · B 买枪 · V 切视角看宠物 · F1 图解 ｜ 手机：左半屏隐形摇杆走路 · 右半屏滑转准星/双击回正/双指捏合看宠物 · 右下扇形圆键开火压枪",
+      en: "PC: WASD Move · LMB Fire · RMB Tap Scope / Drag Turn · R Reload · 1-4/Wheel Switch · B Buy · V Pet Cam · F1 Guide | Mobile: Left slide walk · Right swipe aim / double-tap center / pinch pet view · Bottom-right thumb-arc"
     },
     changelog: [
-      { ver: "v1.0", zh: "电脑网页版正式上线 GitHub Pages，接入工作室官网统一入口", en: "Desktop web version live on GitHub Pages & integrated into Studio Portal" }
+      { ver: "v5.0", zh: "电脑 + 手机双端独立操控与高清 SVG 图解上线；打通游戏内「简/繁/英」三语即时切换；新增快乐模式 1 打 100（宠物抱迷你枪助战 + 举标语牌）与逛街导览模式", en: "Cross-platform PC + Mobile touch controls & SVG visual guide; full in-game 3-language live switching; 1v100 Armed-Pet Challenge & Tour Mode" },
+      { ver: "v3.0", zh: "升级 10v10 网页版、天台对战、15 级军备竞赛、开场街舞、厂区广播、对讲机互动与结算排行榜", en: "10v10 web release, Rooftop arena, 15-tier Gun Game, intro dance, PA broadcasts, radio banter & rankings" },
+      { ver: "v2.0", zh: "「白昼」离线桌面版，5v5 歼灭与拆弹模式、11 分区 RBMK-1000 电站与爆炸破坏层、21 款武器", en: "'Daylight' desktop build, 5v5 Elimination & Defuse, 11-zone RBMK-1000 plant & 21 procedural weapons" },
+      { ver: "v1.0", zh: "初代方块风第一人称射击核心手感与反应堆大厅原型", en: "Initial voxel FPS movement, gunplay & reactor hall prototype" }
     ]
   },
   {

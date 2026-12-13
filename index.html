@@ -585,13 +585,14 @@
     <div id="mChangelog" style="margin-bottom:18px"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn-gold" id="mPlayBtn" href="#">▶ 立即开玩</a>
+      <a class="btn-ghost" id="mGuideBtn" href="#" style="display:none">📖 图文介绍</a>
       <button type="button" class="btn-ghost" id="mCloseBtn">关闭</button>
     </div>
   </div>
 </div>
 
-<script src="./config.js?v=20261211e"></script>
-<script src="./games.js?v=20261211d"></script>
+<script src="./config.js?v=20261213a"></script>
+<script src="./games.js?v=20261213a"></script>
 <script>
 (function () {
   'use strict';
@@ -716,9 +717,9 @@
       navGames: '游戏大厅', navDevlog: '开发日志', navStudio: '关于工作室', navVideos: '视频频道',
       searchPh: '搜索游戏、玩法...', langBtn: 'EN / 中文',
       heroBadge: '🔥 旗舰主打', playNow: '▶ 立即开玩', guideLog: '📖 玩法与版本史',
-      fAll: '全部游戏', fAction: '3D 动作', fPuzzle: '益智休闲', fMedia: '🎬 视频频道',
+      fAll: '全部游戏', fAction: '3D 动作 / 射击', fPuzzle: '益智休闲', fMedia: '🎬 视频频道',
       dAll: '全部设备', dPc: '💻 电脑', dMob: '📱 手机',
-      cardPlay: '▶ 开玩', cardWatch: '🎬 进频道', cardInfo: 'ⓘ 详情', cardSoon: '筹备中',
+      cardPlay: '▶ 开玩', cardGuide: '📖 图鉴', cardWatch: '🎬 进频道', cardInfo: 'ⓘ 详情', cardSoon: '筹备中',
       devlogHeading: '📜 工作室版本演进全史',
       studioHeading: '🏮 关于 CANNIKIN 游戏工坊',
       studioIntro: '独立原创网页 3D / 轻动作游戏工作室。专注打造免安装、电脑与手机双端丝滑直玩、兼具东方美学与爽快手感的精品原创游戏。',
@@ -739,9 +740,9 @@
       navGames: 'Games', navDevlog: 'Devlog', navStudio: 'Studio', navVideos: 'Videos',
       searchPh: 'Search games, genres...', langBtn: '中文 / EN',
       heroBadge: '🔥 FEATURED', playNow: '▶ Play Now', guideLog: '📖 Guide & Changelog',
-      fAll: 'All Games', fAction: '3D Action', fPuzzle: 'Casual', fMedia: '🎬 Videos',
+      fAll: 'All Games', fAction: '3D Action / FPS', fPuzzle: 'Casual', fMedia: '🎬 Videos',
       dAll: 'All Devices', dPc: '💻 PC', dMob: '📱 Mobile',
-      cardPlay: '▶ Play', cardWatch: '🎬 Channels', cardInfo: 'ⓘ Info', cardSoon: 'Coming Soon',
+      cardPlay: '▶ Play', cardGuide: '📖 Guide', cardWatch: '🎬 Channels', cardInfo: 'ⓘ Info', cardSoon: 'Coming Soon',
       devlogHeading: '📜 Studio Release Chronicle',
       studioHeading: '🏮 About CANNIKIN STUDIOS',
       studioIntro: 'Independent studio crafting zero-install 3D WebGL action and web games with crisp dual-platform PC & mobile controls.',
@@ -824,6 +825,10 @@
       var card = document.createElement('article');
       card.className = 'g-card';
       var isExternal = g.playUrl && g.playUrl.indexOf('http') === 0;
+      var isGuideExt = g.guideUrl && g.guideUrl.indexOf('http') === 0;
+      var guideHtml = g.guideUrl
+        ? '<a class="btn-ghost" href="' + g.guideUrl + '"' + (isGuideExt ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + T('cardGuide') + '</a>'
+        : '';
       var playHtml = g.status === 'live'
         ? '<a class="btn-gold" href="' + g.playUrl + '"' + (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + T('cardPlay') + '</a>'
         : (g.status === 'media'
@@ -841,6 +846,7 @@
           '<div class="g-desc">' + L(g.subtitle) + ' — ' + L(g.hook) + '</div>' +
           '<div class="g-actions">' +
             playHtml +
+            guideHtml +
             '<button type="button" class="btn-ghost" data-info="' + g.id + '">' + T('cardInfo') + '</button>' +
           '</div>' +
         '</div>';
@@ -928,6 +934,18 @@
       else { mp.removeAttribute('target'); mp.removeAttribute('rel'); }
     } else {
       mp.style.display = 'none';
+    }
+    var mg = document.getElementById('mGuideBtn');
+    if (mg) {
+      if (g.guideUrl) {
+        mg.style.display = '';
+        mg.textContent = T('cardGuide');
+        mg.href = g.guideUrl;
+        if (g.guideUrl.indexOf('http') === 0) { mg.target = '_blank'; mg.rel = 'noopener noreferrer'; }
+        else { mg.removeAttribute('target'); mg.removeAttribute('rel'); }
+      } else {
+        mg.style.display = 'none';
+      }
     }
     document.getElementById('mCloseBtn').textContent = T('close');
     document.getElementById('detailModal').classList.add('show');
