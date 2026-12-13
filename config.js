@@ -21,9 +21,9 @@ window.STUDIO_CONFIG = {
   SOCIAL_LINKS: {
     youtube: "https://www.youtube.com/@aBcDIQ180",
     youtubeName: "Cannikin Gaming (@aBcDIQ180)",
-    douyin: "https://www.douyin.com/search/Cannikin%20Gaming?type=user",
-    douyinName: "Cannikin Gaming",
-    bilibili: "https://search.bilibili.com/upuser?keyword=aBcDIQ180%E5%A4%A7%E7%95%AA%E8%96%AF",
+    douyin: "https://www.douyin.com/shipin/7475889220251797555",
+    douyinName: "Cannikin Gaming (@aBcDIQ180)",
+    bilibili: "https://www.bilibili.com/video/BV15BCEBHE5h/",
     bilibiliName: "aBcDIQ180大番薯"
   }
 };
