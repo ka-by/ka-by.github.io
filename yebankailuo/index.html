@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<script src="../config.js?v=20261211e"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<script src="../config.js?v=20261213a"></script>
 <script>
 (function(){
   try { if (window.top !== window.self) window.top.location = window.self.location; } catch(e) {}
@@ -910,6 +911,8 @@
       <button type="button" class="btn-primary" id="startBtn" data-i18n="start">开锣上岗</button>
       <button type="button" class="btn-ghost" id="shopBtn">🏮 <span data-i18n="shopBtn">天工铺（永久强化）</span> · <b id="menuGold">0</b></button>
       <button type="button" class="btn-ghost" id="guideBtn" data-i18n="guideBtn">🖼️ 图解怎么玩</button>
+      <a class="btn-ghost" href="./guide/" style="text-decoration:none;display:inline-flex;align-items:center" data-i18n="fullGuideBtn">📖 人物与玩法图鉴</a>
+      <a class="btn-ghost" href="../" style="text-decoration:none;display:inline-flex;align-items:center" data-i18n="portalBtn">🏠 游戏总站</a>
     </div>
     <div class="settings-row">
       <span data-i18n="volume">音量</span>
@@ -1320,6 +1323,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       uiModeDesktop: '布局：💻 电脑版',
       uiModeMobile: '布局：📱 手机版',
       guideBtn: '🖼️ 图解怎么玩',
+      fullGuideBtn: '📖 人物与玩法图鉴',
+      portalBtn: '🏠 游戏总站',
       guideTitle: '🖼️ 操作图解 · 一看就会',
       guideSub: '游戏自动适配电脑与手机，也可随时点击顶部或菜单里的「布局切换」手动切模式',
       guidePcTitle: '💻 电脑键鼠怎么玩',
@@ -1507,6 +1512,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       uiModeDesktop: 'Layout: 💻 PC',
       uiModeMobile: 'Layout: 📱 Mobile',
       guideBtn: '🖼️ Visual Guide',
+      fullGuideBtn: '📖 Roster & Guide',
+      portalBtn: '🏠 Studio Portal',
       guideTitle: '🖼️ Controls Diagram',
       guideSub: 'Auto-adapts to PC & Mobile, or switch anytime using the Layout toggle',
       guidePcTitle: '💻 PC Keyboard & Mouse',
