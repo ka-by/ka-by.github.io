@@ -1,0 +1,18 @@
+{
+  "name": "CANNIKIN 游戏工坊",
+  "short_name": "CANNIKIN",
+  "description": "CANNIKIN STUDIOS 独立游戏总站",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c101a",
+  "theme_color": "#0c101a",
+  "icons": [
+    {
+      "src": "./assets/covers/yebankailuo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
