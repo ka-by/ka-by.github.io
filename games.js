@@ -7,7 +7,7 @@ window.STUDIO_GAMES = [
     featured: true,
     category: "action",
     status: "live",
-    version: "v5.0",
+    version: "v5.1",
     devices: ["pc", "mobile"],
     playUrl: "./yebankailuo/",
     guideUrl: "./yebankailuo/guide/",
@@ -49,6 +49,7 @@ window.STUDIO_GAMES = [
       en: "PC: WASD Move · LMB/J Ruler · RMB/E Gong Parry · Space Jump/Glide · Shift Dash · R/Q/F Ults · RMB Drag Orbit · C Reset | Mobile: Left slide walk · Right swipe orbit · Pinch zoom · Double-tap right reset"
     },
     changelog: [
+      { ver: "v5.1", zh: "手机全屏 PWA + 独立全屏按钮 + 横竖屏自适应 Hor+ 视角", en: "Mobile fullscreen PWA, dedicated fullscreen button & portrait/landscape Hor+ FOV" },
       { ver: "v5.0", zh: "旗舰单图重构【悬崖灯笼夜市】（层叠阁楼/湿石板/50 盏孔明灯/体积月光束/双齿轮升降台）+ 独立图文玩法与角色图鉴页上线", en: "Flagship rebuild [Cliffside Lantern Market] (layered pavilions, wet flagstones, 50 sky lanterns, god rays) + dedicated Illustrated Guide page" },
       { ver: "v4.5", zh: "手机双指捏合缩放镜头、暂停菜单镜距三档、双击右屏回正、左屏指尖光圈、右屏防误挥铁尺", en: "Mobile two-finger pinch zoom, pause zoom presets, double-tap right reset, touch glow & anti-misclick" },
       { ver: "v4.3–v4.4", zh: "双端严格隔离布局、高清 SVG 操作图解、自然 360° 走路转身、C 键回正视角与五重防穿模", en: "Dual-platform layout isolation, SVG visual controls guide, natural walk facing, C reset cam & 5-layer anti-clipping" },
@@ -61,7 +62,7 @@ window.STUDIO_GAMES = [
     featured: true,
     category: "action",
     status: "live",
-    version: "v5.0",
+    version: "v5.1",
     devices: ["pc", "mobile"],
     playUrl: "https://ka-by.github.io/dabanshu/play.html",
     guideUrl: "https://ka-by.github.io/dabanshu/guide/",
@@ -103,6 +104,7 @@ window.STUDIO_GAMES = [
       en: "PC: WASD Move · LMB Fire · RMB Tap Scope / Drag Turn · R Reload · 1-4/Wheel Switch · B Buy · V Pet Cam · F1 Guide | Mobile: Left slide walk · Right swipe aim / double-tap center / pinch pet view · Bottom-right thumb-arc"
     },
     changelog: [
+      { ver: "v5.1", zh: "手机全屏 PWA + 独立全屏按钮 + 横竖屏自适应 + 手机自动直达全屏", en: "Mobile fullscreen PWA, fullscreen toggle, portrait/landscape adaptive & mobile auto-redirect" },
       { ver: "v5.0", zh: "电脑 + 手机双端独立操控与高清 SVG 图解上线；打通游戏内「简/繁/英」三语即时切换；新增快乐模式 1 打 100（宠物抱迷你枪助战 + 举标语牌）与逛街导览模式", en: "Cross-platform PC + Mobile touch controls & SVG visual guide; full in-game 3-language live switching; 1v100 Armed-Pet Challenge & Tour Mode" },
       { ver: "v3.0", zh: "升级 10v10 网页版、天台对战、15 级军备竞赛、开场街舞、厂区广播、对讲机互动与结算排行榜", en: "10v10 web release, Rooftop arena, 15-tier Gun Game, intro dance, PA broadcasts, radio banter & rankings" },
       { ver: "v2.0", zh: "「白昼」离线桌面版，5v5 歼灭与拆弹模式、11 分区 RBMK-1000 电站与爆炸破坏层、21 款武器", en: "'Daylight' desktop build, 5v5 Elimination & Defuse, 11-zone RBMK-1000 plant & 21 procedural weapons" },
